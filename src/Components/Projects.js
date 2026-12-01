@@ -1,67 +1,41 @@
-import React from 'react'
-import projectsData from '../data'
-import Project from './Project'
-import styled from 'styled-components'
+import React from 'react';
+import projectsData from '../data';
+import Project from './Project';
+import styled from 'styled-components';
 
 const Projects = () => {
-  const data = projectsData()
+  const data = projectsData();
 
   return (
-    <StyledProjects className='projects-container'>
-      <div className="container">
-        <h1 className="title">Projects</h1>
-        <div className="project-grid">
+    <StyledProjects id="work" className="section">
+      <div className="wrap">
+        <div className="section-head">
+          <h2>
+            Selected <em>work</em>
+          </h2>
+          <span className="eyebrow">02 — Projects</span>
+        </div>
+
+        <div className="project-list">
           {data.map((item, index) => (
-            <Project
-              key={index}
-              name={item.name}
-              description={item.description}
-              url={item.url}
-              icons={item.icons}
-              cover={item.cover}
-            />
+            <Project key={item.name} index={index} {...item} />
           ))}
         </div>
       </div>
     </StyledProjects>
-  )
-}
+  );
+};
 
-const StyledProjects = styled.div`
-  width: 100%;
-  padding: 4rem 0;
-  background: #080404;
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .title {
-    text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 3rem;
-    color: #DADBDD;
-  }
-
-  .project-grid {
-    display: grid;
-    gap: 2rem;
+const StyledProjects = styled.section`
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
   }
 
   @media (max-width: 768px) {
-    padding: 2rem 0;
-
-    .title {
-      font-size: 2rem;
-      margin-bottom: 2rem;
-    }
-
-    .project-grid {
-      gap: 1.5rem;
-    }
+    .project-list { gap: 4rem; }
   }
-`
+`;
 
-export default Projects
+export default Projects;

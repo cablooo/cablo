@@ -2,10 +2,8 @@ import React from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
-// Import your icons (update paths as needed)
 import htmlIcon from '../imgs/html-512.png';
-// Corrected the path for the CSS icon
-import cssIcon from '../imgs/png-transparent-css-hd-logo-removebg-preview.png'; 
+import cssIcon from '../imgs/png-transparent-css-hd-logo-removebg-preview.png';
 import jsIcon from '../imgs/JavaScript-logo.png';
 import sassIcon from '../imgs/sass-1-logo-png-transparent.png';
 import tailwindIcon from '../imgs/tailwind.png';
@@ -13,195 +11,133 @@ import reactIcon from '../imgs/react_logo-512.png';
 import nextjsIcon from '../imgs/nextJs.png';
 import pythonIcon from '../imgs/python.png';
 
-const Languages = () => {
-  const skills = [
-    { name: 'HTML5', icon: htmlIcon },
-    { name: 'CSS3', icon: cssIcon },
-    { name: 'JavaScript', icon: jsIcon },
-    { name: 'Sass', icon: sassIcon },
-    { name: 'Tailwind', icon: tailwindIcon },
-    { name: 'React', icon: reactIcon },
-    { name: 'Next.js', icon: nextjsIcon },
-    { name: 'Python', icon: pythonIcon },
-  ];
+const skills = [
+  { name: 'HTML5', icon: htmlIcon, kind: 'Markup' },
+  { name: 'CSS3', icon: cssIcon, kind: 'Styling' },
+  { name: 'JavaScript', icon: jsIcon, kind: 'Language' },
+  { name: 'Sass', icon: sassIcon, kind: 'Styling' },
+  { name: 'Tailwind', icon: tailwindIcon, kind: 'Styling' },
+  { name: 'React', icon: reactIcon, kind: 'Library' },
+  { name: 'Next.js', icon: nextjsIcon, kind: 'Framework' },
+  { name: 'Python', icon: pythonIcon, kind: 'Language' },
+];
 
+const Languages = () => {
   return (
-    <StyledLanguages>
-      <motion.h2 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="title"
-      >
-        Technologies I use
-      </motion.h2>
-      
-      <div className="skills-grid">
-        {skills.map((skill, index) => (
-          <motion.div 
-            key={skill.name}
-            className="skill-item"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ 
-              delay: index * 0.1,
-              type: "spring", 
-              stiffness: 260, 
-              damping: 20 
-            }}
-            whileHover={{ 
-              y: -5,
-              scale: 1.05,
-              boxShadow: '0 10px 20px rgba(0,0,0,0.3)'
-            }}
-          >
-            <div className="skill-content">
-              <img 
-                src={skill.icon} 
-                alt={skill.name} 
-                className="skill-icon"
-              />
-              <span>{skill.name}</span>
-            </div>
-          </motion.div>
-        ))}
+    <StyledLanguages id="stack" className="section">
+      <div className="wrap">
+        <div className="section-head">
+          <h2>
+            Technologies <em>I use</em>
+          </h2>
+          <span className="eyebrow">01 — Stack</span>
+        </div>
+
+        <div className="skills-grid">
+          {skills.map((skill, index) => (
+            <motion.div
+              key={skill.name}
+              className="skill"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.6, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="idx">{String(index + 1).padStart(2, '0')}</span>
+              <img src={skill.icon} alt="" className="icon" />
+              <div className="meta">
+                <span className="name">{skill.name}</span>
+                <span className="kind">{skill.kind}</span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </StyledLanguages>
   );
 };
 
-const StyledLanguages = styled.div`
-  padding: 4rem 0;
-  margin: 4rem 0;
-  position: relative;
-
-  .title {
-    text-align: center;
-    font-size: 2.8rem;
-    color: #DADBDD;
-    margin-bottom: 4rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    position: relative;
-    z-index: 2;
-  }
-
+const StyledLanguages = styled.section`
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    position: relative;
-    z-index: 2;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
   }
 
-  .skill-item {
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.05),
-      rgba(255, 255, 255, 0.02)
-    );
-    padding: 2rem;
-    border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(12px);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: default;
+  .skill {
     position: relative;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    min-height: 190px;
+    padding: 1.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s var(--ease);
 
     &::before {
       content: '';
       position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(
-        45deg,
-        transparent,
-        rgba(255, 255, 255, 0.1),
-        transparent
-      );
-      transform: rotate(45deg);
-      transition: all 0.5s;
+      inset: 0;
+      background: radial-gradient(18rem 10rem at 50% 120%, var(--accent-soft), transparent 70%);
       opacity: 0;
+      transition: opacity 0.5s var(--ease);
+      pointer-events: none;
     }
 
-    &:hover::before {
-      opacity: 1;
-      top: -30%;
-      left: -30%;
+    &:hover {
+      background: var(--surface);
+      &::before { opacity: 1; }
+      .icon { transform: translateY(-4px); filter: grayscale(0); opacity: 1; }
     }
   }
 
-  .skill-content {
+  .idx {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.75;
+    transition: transform 0.5s var(--ease), filter 0.5s, opacity 0.5s;
+  }
+
+  .meta {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
+    gap: 0.15rem;
   }
 
-  .skill-icon {
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
-    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
-    transition: transform 0.3s ease;
-  }
-
-  .skill-item span {
-    font-size: 1.2rem;
+  .name {
+    font-size: 1.1rem;
     font-weight: 500;
-    color: #DADBDD;
-    text-align: center;
-    transition: color 0.3s ease;
   }
 
-  @media (max-width: 768px) {
-    padding: 3rem 0;
-    
-    .title {
-      font-size: 2.2rem;
-      margin-bottom: 3rem;
-    }
-
-    .skills-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      padding: 0 1rem;
-    }
-
-    .skill-item {
-      padding: 1.5rem;
-    }
-
-    .skill-icon {
-      width: 50px;
-      height: 50px;
-    }
-
-    .skill-item span {
-      font-size: 1.1rem;
-    }
+  .kind {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
   }
 
-  @media (max-width: 480px) {
-    .skills-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
+  @media (max-width: 900px) {
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .skill { min-height: 160px; }
+  }
 
-    .skill-item {
-      padding: 1rem;
-    }
-
-    .skill-icon {
-      width: 40px;
-      height: 40px;
-    }
+  @media (hover: none) {
+    .icon { filter: none; opacity: 1; }
   }
 `;
 

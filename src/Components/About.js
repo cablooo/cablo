@@ -1,258 +1,351 @@
 import React from 'react';
 import pfp from '../imgs/pfp.jpg';
-import healthBar from '../imgs/pngtree-health-bar-png-image_6110933.png';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faInstagram, faGithub, faXTwitter } from '@fortawesome/free-brands-svg-icons';
-import styled, { keyframes } from 'styled-components'; // Import keyframes
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
-// Keyframe animation for the pulsating shadow
-const glow = keyframes`
-  0% {
-    box-shadow: 0 0 5px #DADBDD;
-  }
-  50% {
-    box-shadow: 0 0 15px #DADBDD, 0 0 20px #DADBDD;
-  }
-  100% {
-    box-shadow: 0 0 5px #DADBDD;
-  }
-`;
+const ease = [0.22, 1, 0.36, 1];
+
+const container = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease } },
+};
+
+const socials = [
+  { href: 'https://github.com/cablooo', icon: faGithub, label: 'GitHub' },
+  { href: 'https://x.com/T_cablo', icon: faXTwitter, label: 'X' },
+  { href: 'https://www.instagram.com/i_cabloi/', icon: faInstagram, label: 'Instagram' },
+];
+
+const stats = [
+  { value: '6+', label: 'Years coding' },
+  { value: '5', label: 'Live projects' },
+  { value: '8', label: 'Technologies' },
+];
 
 const About = () => {
-
-  const titleVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, type: "spring", stiffness: 100 } },
-  };
-
-  const textVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, delay: 0.2, type: "spring", stiffness: 100 } },
-  };
-
-  const iconVariants = {
-    hidden: { opacity: 0, scale: 0.5 },
-    visible: { opacity: 1, scale: 1, transition: { duration: 0.5, staggerChildren: 0.1 } },
-  };
-
   return (
-    <StyledAbout className='about-me'>
-      <motion.div 
-        className='container'
+    <StyledAbout id="about">
+      <motion.div
+        className="wrap grid"
+        variants={container}
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
+        animate="visible"
       >
-        
-        <div className='text-box'>
-          <motion.h1 variants={titleVariants}>Yousef Bafayad</motion.h1>
-          <motion.h2 variants={titleVariants}>Front-End Developer & MIS Student</motion.h2>
-          <motion.p variants={textVariants}>
-            <p>I'm 19 years old</p>  and from Saudi Arabia.
-            I'm a front‑end developer, and I study MIS (Management Information Systems) in university.
-            I started learning web development when I was 13 years old, so I have about <p>6 years of experience. </p>
-            I enjoy making websites, improving my skills, and learning new things every day.
+        <div className="text">
+          <motion.p className="kicker" variants={item}>
+            <span className="line" /> Front-End Developer &amp; MIS Student
           </motion.p>
+
+          <motion.h1 variants={item}>
+            Yousef <em>Bafayad</em>
+          </motion.h1>
+
+          <motion.p className="lead" variants={item}>
+            I'm <strong>19 years old</strong> and from Saudi Arabia. I'm a front‑end
+            developer, and I study MIS (Management Information Systems) in university.
+            I started learning web development when I was 13, so I have about{' '}
+            <strong>6 years of experience</strong>. I enjoy making websites, improving
+            my skills, and learning new things every day.
+          </motion.p>
+
+          <motion.div className="actions" variants={item}>
+            <a href="#work" className="btn primary">
+              View my work <FontAwesomeIcon icon={faArrowRight} />
+            </a>
+            <a href="#contact" className="btn ghost">
+              Get in touch
+            </a>
+          </motion.div>
+
+          <motion.div className="socials" variants={item}>
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+              >
+                <FontAwesomeIcon icon={s.icon} />
+              </a>
+            ))}
+          </motion.div>
         </div>
-        <div className='image-box'>
-          <motion.img 
-            src={pfp} 
-            alt="Profile Picture" 
-            drag="false"
-          />
-          <motion.div className='links' variants={iconVariants}>
-          <motion.a 
-            variants={iconVariants} 
-            href="https://www.instagram.com/i_cabloi/"
-            whileHover={{ scale: 1.2, y: -5 }}
-            transition={{ type: "spring", stiffness: 300 }}
-          >
-            <FontAwesomeIcon icon={faInstagram} size="2x" color='#DADBDD' />
-          </motion.a>
-          <motion.a 
-            variants={iconVariants} 
-            href="https://github.com/cablooo"
-            whileHover={{ scale: 1.2, y: -5 }}
-            transition={{ type: "spring", stiffness: 300 }}
-          >
-            <FontAwesomeIcon icon={faGithub} size="2x" color='#DADBDD' />
-          </motion.a>
-          <motion.a 
-            variants={iconVariants} 
-            href="https://x.com/T_cablo"
-            whileHover={{ scale: 1.2, y: -5 }}
-            transition={{ type: "spring", stiffness: 300 }}
-          >
-            <FontAwesomeIcon icon={faXTwitter} size="2x" color='#DADBDD' />
-          </motion.a>
+
+        <motion.div
+          className="portrait"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.1, ease, delay: 0.3 }}
+        >
+          <div className="frame">
+            <img src={pfp} alt="Yousef Bafayad" draggable="false" />
+          </div>
+          <div className="tag">
+            <span className="mono">Based in</span>
+            <span>Saudi Arabia</span>
+          </div>
         </motion.div>
-        </div>
+      </motion.div>
+
+      <motion.div
+        className="wrap stats"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, ease, delay: 0.8 }}
+      >
+        {stats.map((s) => (
+          <div key={s.label} className="stat">
+            <span className="value">{s.value}</span>
+            <span className="label">{s.label}</span>
+          </div>
+        ))}
       </motion.div>
     </StyledAbout>
   );
 };
 
-const StyledAbout = styled(motion.div)`
-  padding-top: 5rem;
-  width: 100%;
+const StyledAbout = styled.section`
   min-height: 100vh;
+  padding: 9rem 0 4rem;
   display: flex;
-  align-items: center;
-  position: relative;
-  z-index: 10;
+  flex-direction: column;
+  justify-content: center;
+  scroll-margin-top: 0;
 
-  .container {
-    width: 70%;
-    margin: 0 auto;
+  .grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    // border: 1px solid rgba(218, 219, 221, 0.2);
-    border-radius: 15px;
-    padding: 2rem;
-    // background: rgba(255, 255, 255, 0.05);
+    grid-template-columns: 1.35fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+
+    .line {
+      width: 2.5rem;
+      height: 1px;
+      background: var(--accent);
+    }
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3.4rem, 8.5vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    margin-bottom: 2rem;
+
+    em {
+      font-style: italic;
+      color: var(--accent);
+    }
+  }
+
+  .lead {
+    max-width: 36rem;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+
+    strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: transform 0.3s var(--ease), background 0.3s, border-color 0.3s, color 0.3s;
+
+    svg { font-size: 0.8em; transition: transform 0.3s var(--ease); }
+
+    &:hover { transform: translateY(-2px); }
+    &:hover svg { transform: translateX(3px); }
+  }
+
+  .primary {
+    background: var(--text);
+    color: var(--bg);
+    &:hover { background: var(--accent); }
+  }
+
+  .ghost {
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    &:hover { border-color: var(--text); }
+  }
+
+  .socials {
+    display: flex;
+    gap: 0.6rem;
+
+    a {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      transition: color 0.25s, border-color 0.25s, background 0.25s;
+
+      &:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+        background: var(--surface);
+      }
+    }
+  }
+
+  .portrait {
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elev);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 11, 13, 0.55), transparent 45%);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.15) contrast(1.05);
+      transition: transform 1.2s var(--ease), filter 0.6s;
+    }
+
+    &:hover img {
+      transform: scale(1.04);
+      filter: grayscale(0) contrast(1.05);
+    }
+  }
+
+  .tag {
+    position: absolute;
+    left: -1.5rem;
+    bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0.8rem 1.1rem;
+    border-radius: 12px;
+    background: rgba(18, 18, 22, 0.85);
     backdrop-filter: blur(10px);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    border-bottom: none; /* Removed redundant border */
+    border: 1px solid var(--border-strong);
+    font-size: 0.95rem;
 
-    .image-box {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      justify-content: center;
-      align-items: center;
-
-      img {
-        width: 70%;
-        max-width: 300px;
-        padding: 20px;
-        border: 2px #4c4c4c solid;
-        border-radius: 50%;
-        animation: ${glow} 3s ease-in-out infinite; /* Added glow animation */
-        transition: none;
-      }
-    }
-
-    .text-box {
-      font-family: "Lora", serif;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.03);
-      padding: 1.5rem;
-      border-radius: 10px;
-
-      h1 {
-        font-size: 5rem;
-        line-height: 1.2;
-      }
-
-      h2 {
-        font-size: 2rem;
-        font-weight: 400;
-        margin-bottom: 1rem;
-      }
-
-      p {
-        font-size: 1.2rem;
-        margin-bottom: 1rem;
-        
-        p {
-          display: inline;
-          color: #3d7cfa;
-        }
-      }
-
-      img {
-        width: 80%;
-        max-width: 400px;
-        margin-top: 20px;
-      }
-    }
-
-    .links {
-      margin: 20px auto 0;
-      grid-column: 1 / -1;
-      display: flex;
-      width: 100%;
-      max-width: 300px;
-      justify-content: space-between;
-      align-items: center;
-
-      a {
-        transition: none;
-        &:hover {
-          transform: none;
-        }
-      }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
     }
   }
 
-  @media (max-width: 1200px) {
-    .container {
-      width: 70%;
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.75rem 0 0;
+
+    & + .stat {
+      padding-left: 2rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .value {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      line-height: 1;
+    }
+
+    .label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
   }
 
-  @media (max-width: 768px) {
-    padding-top: 3rem;
-    .container {
-      width: 90%;
+  @media (max-width: 900px) {
+    padding-top: 7rem;
+
+    .grid {
       grid-template-columns: 1fr;
-      gap: 2rem;
-
-      .image-box {
-        img {
-          width: 60%;
-          padding: 15px;
-        }
-      }
-
-      .text-box {
-        text-align: center;
-        h1 {
-          font-size: 2rem;
-        }
-        p {
-          font-size: 1rem;
-        }
-        img {
-          width: 100%;
-          margin: 20px auto 0;
-        }
-      }
-
-      .links {
-        max-width: 250px;
-      }
+      gap: 3rem;
     }
+
+    .portrait {
+      justify-self: start;
+      max-width: 320px;
+      order: -1;
+    }
+
+    .tag { left: auto; right: -1rem; }
+
+    .stats { margin-top: 3.5rem; }
   }
 
   @media (max-width: 480px) {
-    .container {
-      width: 95%;
-
-      .image-box {
-        img {
-          width: 80%;
-          padding: 10px;
-        }
-      }
-
-      .text-box {
-        h1 {
-          font-size: 1.8rem;
-        }
-      }
-
-      .links {
-        max-width: 200px;
-        a {
-          font-size: 1.5em;
-        }
-      }
-    }
+    .stat + .stat { padding-left: 1rem; }
+    .stat .value { font-size: 2.1rem; }
+    .stat .label { font-size: 0.65rem; }
+    .portrait { max-width: 240px; }
   }
 `;
 

@@ -1,109 +1,162 @@
-import { motion } from 'framer-motion'
-import React from 'react'
-import styled from 'styled-components'
+import { motion } from 'framer-motion';
+import React from 'react';
+import styled from 'styled-components';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faInstagram, faGithub, faXTwitter } from '@fortawesome/free-brands-svg-icons';
+
+const EMAIL = 'yosking22@gmail.com';
 
 const Footer = () => {
-    return (
-        <StyledFooter
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
+  return (
+    <StyledFooter id="contact" className="section">
+      <div className="wrap">
+        <div className="section-head">
+          <h2>
+            Let's <em>talk</em>
+          </h2>
+          <span className="eyebrow">03 — Contact</span>
+        </div>
+
+        <motion.div
+          className="cta"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-            <motion.h3 
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300 }}
-            >
-                There are more projects in my <a href='https://github.com/cablooo' target="_blank" rel="noopener noreferrer">github account</a> if you like to see them
-            </motion.h3>
-            <motion.h4 
-                className='my-email'
-                whileHover={{ scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 300 }}
-            >
-                <a href="mailto:yosking22@gmail.com">yosking22@gmail.com</a>
-            </motion.h4>
-        </StyledFooter>
-    )
-}
+          <p className="pitch">
+            Have a project in mind or just want to say hi? My inbox is always open.
+          </p>
+          <a className="email" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+            <span className="arrow">
+              <FontAwesomeIcon icon={faArrowRight} />
+            </span>
+          </a>
+          <p className="more">
+            There are more projects on my{' '}
+            <a href="https://github.com/cablooo" target="_blank" rel="noopener noreferrer">
+              GitHub account
+            </a>{' '}
+            if you'd like to see them.
+          </p>
+        </motion.div>
 
-const StyledFooter = styled(motion.div)`
-    width: 90%;
-    max-width: 1200px;
-    margin: 7em auto 0;
-    padding-bottom: 5em;
-    text-align: center;
-    border-top: 1px solid rgba(218, 219, 221, 0.2);
-    padding-top: 3em;
+        <div className="bottom">
+          <span>© {new Date().getFullYear()} Yousef Bafayad</span>
+          <div className="links">
+            <a href="https://github.com/cablooo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <FontAwesomeIcon icon={faGithub} />
+            </a>
+            <a href="https://x.com/T_cablo" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <FontAwesomeIcon icon={faXTwitter} />
+            </a>
+            <a href="https://www.instagram.com/i_cabloi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <FontAwesomeIcon icon={faInstagram} />
+            </a>
+          </div>
+          <a href="#about" className="top">Back to top ↑</a>
+        </div>
+      </div>
+    </StyledFooter>
+  );
+};
 
-    h3 {
-        margin: 0 auto 30px;
-        padding: 0 0.5em 1em;
-        width: 100%;
-        max-width: 800px;
-        font-size: 1.4rem;
-        font-weight: 300;
-        line-height: 1.6;
+const StyledFooter = styled.footer`
+  padding-bottom: 2.5rem;
 
-        a {
-            color: #DADBDD;
-            font-weight: 500;
-            text-decoration: underline;
-            transition: all 0.3s ease;
-            
-            &:hover {
-                color: #fff;
-                text-shadow: 0 0 8px rgba(255,255,255,0.3);
-            }
-        }
+  .cta {
+    padding: 2rem 0 6rem;
+  }
+
+  .pitch {
+    max-width: 32rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .email {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6.5vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    word-break: break-all;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: color 0.3s, background-size 0.6s var(--ease);
+
+    .arrow {
+      flex-shrink: 0;
+      width: clamp(2.6rem, 5vw, 4rem);
+      height: clamp(2.6rem, 5vw, 4rem);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      font-size: clamp(0.9rem, 1.6vw, 1.3rem);
+      transition: transform 0.5s var(--ease), background 0.3s, color 0.3s, border-color 0.3s;
     }
 
-    .my-email {
-        margin: auto;
-        padding: 0 0.5em 1em;
-        width: 100%;
-        max-width: 400px;
-        font-size: 1.1rem;
-        font-weight: 300;
-        letter-spacing: 0.5px;
-        word-break: break-all;
-        transition: all 0.3s ease;
+    &:hover {
+      color: var(--accent);
+      background-size: 100% 1px;
 
-        &:hover {
-            color: #fff;
-        }
+      .arrow {
+        transform: rotate(-45deg);
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--bg);
+      }
+    }
+  }
+
+  .more {
+    margin-top: 2.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+
+    a {
+      color: var(--text);
+      border-bottom: 1px solid var(--border-strong);
+      transition: border-color 0.25s, color 0.25s;
+      &:hover { color: var(--accent); border-color: var(--accent); }
+    }
+  }
+
+  .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+
+    .links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 1rem;
     }
 
-    @media (max-width: 768px) {
-        padding-bottom: 3em;
-        padding-top: 2em;
+    a { transition: color 0.25s; }
+    a:hover { color: var(--text); }
+  }
 
-        h3 {
-            font-size: 1.2rem;
-            width: 90%;
-            margin-bottom: 1.5rem;
-        }
-
-        .my-email {
-            font-size: 1rem;
-            max-width: 300px;
-        }
+  @media (max-width: 600px) {
+    .cta { padding-bottom: 4rem; }
+    .email { gap: 0.75rem; }
+    .bottom {
+      flex-direction: column;
+      gap: 1rem;
     }
-
-    @media (max-width: 480px) {
-        width: 95%;
-        padding-bottom: 2em;
-
-        h3 {
-            font-size: 1.1rem;
-            width: 100%;
-            padding: 0 0 1em;
-        }
-
-        .my-email {
-            font-size: 0.9rem;
-            max-width: 250px;
-        }
-    }
+  }
 `;
 
 export default Footer;
