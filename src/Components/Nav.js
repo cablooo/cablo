@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
 const links = [
-  { href: '#about', label: 'About' },
+  { href: '#services', label: 'What I do' },
   { href: '#stack', label: 'Stack' },
   { href: '#work', label: 'Work' },
   { href: '#contact', label: 'Contact' },

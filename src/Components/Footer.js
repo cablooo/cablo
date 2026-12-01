@@ -15,7 +15,7 @@ const Footer = () => {
           <h2>
             Let's <em>talk</em>
           </h2>
-          <span className="eyebrow">03 — Contact</span>
+          <span className="eyebrow">04 — Contact</span>
         </div>
 
         <motion.div
@@ -26,7 +26,7 @@ const Footer = () => {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="pitch">
-            Have a project in mind or just want to say hi? My inbox is always open.
+            Need a web app, a dashboard, or help making sense of your data? My inbox is always open.
           </p>
           <a className="email" href={`mailto:${EMAIL}`}>
             {EMAIL}

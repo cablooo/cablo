@@ -1,78 +1,95 @@
 import React from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faCode,
+  faServer,
+  faDatabase,
+  faChartLine,
+  faRobot,
+} from '@fortawesome/free-solid-svg-icons';
 
-import htmlIcon from '../imgs/html-512.png';
-import cssIcon from '../imgs/png-transparent-css-hd-logo-removebg-preview.png';
-import jsIcon from '../imgs/JavaScript-logo.png';
-import sassIcon from '../imgs/sass-1-logo-png-transparent.png';
-import tailwindIcon from '../imgs/tailwind.png';
-import reactIcon from '../imgs/react_logo-512.png';
-import nextjsIcon from '../imgs/nextJs.png';
-import pythonIcon from '../imgs/python.png';
-
-const skills = [
-  { name: 'HTML5', icon: htmlIcon, kind: 'Markup' },
-  { name: 'CSS3', icon: cssIcon, kind: 'Styling' },
-  { name: 'JavaScript', icon: jsIcon, kind: 'Language' },
-  { name: 'Sass', icon: sassIcon, kind: 'Styling' },
-  { name: 'Tailwind', icon: tailwindIcon, kind: 'Styling' },
-  { name: 'React', icon: reactIcon, kind: 'Library' },
-  { name: 'Next.js', icon: nextjsIcon, kind: 'Framework' },
-  { name: 'Python', icon: pythonIcon, kind: 'Language' },
+const groups = [
+  {
+    title: 'Front-end',
+    icon: faCode,
+    items: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Tailwind', 'Sass'],
+  },
+  {
+    title: 'Back-end',
+    icon: faServer,
+    items: ['Node.js', 'Express', 'Python', 'FastAPI', 'Django', 'Flask', 'REST APIs'],
+  },
+  {
+    title: 'Databases',
+    icon: faDatabase,
+    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase', 'Supabase'],
+  },
+  {
+    title: 'Data',
+    icon: faChartLine,
+    items: ['Python', 'Pandas', 'NumPy', 'SQL', 'Excel', 'Google Sheets'],
+  },
+  {
+    title: 'AI',
+    icon: faRobot,
+    items: ['AI coding assistants', 'LLM APIs', 'Workflow automation'],
+  },
 ];
 
 const Languages = () => {
   return (
-    <StyledLanguages id="stack" className="section">
+    <StyledStack id="stack" className="section">
       <div className="wrap">
         <div className="section-head">
           <h2>
-            Technologies <em>I use</em>
+            Tools <em>I work with</em>
           </h2>
-          <span className="eyebrow">01 — Stack</span>
+          <span className="eyebrow">02 — Stack</span>
         </div>
 
-        <div className="skills-grid">
-          {skills.map((skill, index) => (
+        <div className="groups">
+          {groups.map((g, i) => (
             <motion.div
-              key={skill.name}
-              className="skill"
+              key={g.title}
+              className="group"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.6, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="idx">{String(index + 1).padStart(2, '0')}</span>
-              <img src={skill.icon} alt="" className="icon" />
-              <div className="meta">
-                <span className="name">{skill.name}</span>
-                <span className="kind">{skill.kind}</span>
+              <div className="head">
+                <span className="icon">
+                  <FontAwesomeIcon icon={g.icon} />
+                </span>
+                <span className="count">{String(g.items.length).padStart(2, '0')}</span>
               </div>
+              <h3>{g.title}</h3>
+              <ul>
+                {g.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </motion.div>
           ))}
         </div>
       </div>
-    </StyledLanguages>
+    </StyledStack>
   );
 };
 
-const StyledLanguages = styled.section`
-  .skills-grid {
+const StyledStack = styled.section`
+  .groups {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     border-top: 1px solid var(--border);
     border-left: 1px solid var(--border);
   }
 
-  .skill {
+  .group {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 2.5rem;
-    min-height: 190px;
-    padding: 1.5rem;
+    padding: 1.75rem 1.5rem 2rem;
     border-right: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     transition: background 0.4s var(--ease);
@@ -81,7 +98,7 @@ const StyledLanguages = styled.section`
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(18rem 10rem at 50% 120%, var(--accent-soft), transparent 70%);
+      background: radial-gradient(16rem 10rem at 50% 110%, var(--accent-soft), transparent 70%);
       opacity: 0;
       transition: opacity 0.5s var(--ease);
       pointer-events: none;
@@ -90,54 +107,76 @@ const StyledLanguages = styled.section`
     &:hover {
       background: var(--surface);
       &::before { opacity: 1; }
-      .icon { transform: translateY(-4px); filter: grayscale(0); opacity: 1; }
+      .icon { color: var(--accent); }
     }
   }
 
-  .idx {
-    position: absolute;
-    top: 1.25rem;
-    right: 1.5rem;
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  .icon {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    transition: color 0.35s;
+  }
+
+  .count {
     font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--text-dim);
   }
 
-  .icon {
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.75;
-    transition: transform 0.5s var(--ease), filter 0.5s, opacity 0.5s;
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1;
+    margin-bottom: 1.25rem;
   }
 
-  .meta {
+  ul {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    gap: 0.55rem;
+
+    li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.7em;
+        width: 5px;
+        height: 1px;
+        background: var(--text-dim);
+      }
+    }
   }
 
-  .name {
-    font-size: 1.1rem;
-    font-weight: 500;
+  @media (max-width: 1100px) {
+    .groups { grid-template-columns: repeat(3, 1fr); }
   }
 
-  .kind {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
+  @media (max-width: 760px) {
+    .groups { grid-template-columns: repeat(2, 1fr); }
   }
 
-  @media (max-width: 900px) {
-    .skills-grid { grid-template-columns: repeat(2, 1fr); }
-    .skill { min-height: 160px; }
-  }
-
-  @media (hover: none) {
-    .icon { filter: none; opacity: 1; }
+  @media (max-width: 460px) {
+    .groups { grid-template-columns: 1fr; }
+    ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.2rem;
+    }
   }
 `;
 

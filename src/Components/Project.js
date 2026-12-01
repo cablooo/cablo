@@ -6,7 +6,7 @@ import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 
 const ease = [0.22, 1, 0.36, 1];
 
-const Project = ({ index, name, description, url, icons, cover }) => {
+const Project = ({ index, name, description, url, stack = [], cover }) => {
   const host = url.replace(/(^\w+:|^)\/\//, '').replace(/\/$/, '');
 
   return (
@@ -33,13 +33,13 @@ const Project = ({ index, name, description, url, icons, cover }) => {
         <p>{description}</p>
 
         <div className="footer">
-          <div className="tech">
-            {icons.map((icon, i) => (
-              <span key={i} className="chip">
-                <img src={icon} alt="" />
-              </span>
-            ))}
-          </div>
+          {stack.length > 0 ? (
+            <ul className="tech">
+              {stack.map((t) => (
+                <li key={t} className="chip">{t}</li>
+              ))}
+            </ul>
+          ) : <span />}
           <a className="visit" href={url} target="_blank" rel="noopener noreferrer">
             Visit site <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
           </a>
@@ -159,23 +159,20 @@ const StyledProject = styled(motion.article)`
 
   .tech {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
+    list-style: none;
   }
 
   .chip {
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--surface);
-
-    img {
-      width: 20px;
-      height: 20px;
-      object-fit: contain;
-    }
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
   }
 
   .visit {

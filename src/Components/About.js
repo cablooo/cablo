@@ -26,8 +26,8 @@ const socials = [
 
 const stats = [
   { value: '6+', label: 'Years coding' },
-  { value: '5', label: 'Live projects' },
-  { value: '8', label: 'Technologies' },
+  { value: '10', label: 'Live projects' },
+  { value: '20+', label: 'Tools & technologies' },
 ];
 
 const About = () => {
@@ -41,7 +41,7 @@ const About = () => {
       >
         <div className="text">
           <motion.p className="kicker" variants={item}>
-            <span className="line" /> Front-End Developer &amp; MIS Student
+            <span className="line" /> Full-Stack Developer · Data Analyst · MIS Student
           </motion.p>
 
           <motion.h1 variants={item}>
@@ -49,11 +49,12 @@ const About = () => {
           </motion.h1>
 
           <motion.p className="lead" variants={item}>
-            I'm <strong>19 years old</strong> and from Saudi Arabia. I'm a front‑end
-            developer, and I study MIS (Management Information Systems) in university.
-            I started learning web development when I was 13, so I have about{' '}
-            <strong>6 years of experience</strong>. I enjoy making websites, improving
-            my skills, and learning new things every day.
+            I'm 19, from Saudi Arabia, and I study MIS (Management Information Systems)
+            at university. I started coding at 13 — about <strong>6 years</strong> ago —
+            and grew from front-end into a <strong>full-stack developer</strong> who builds
+            the whole product: interfaces, APIs and databases. I also{' '}
+            <strong>analyze data</strong> with Python, SQL and spreadsheets, and I use{' '}
+            <strong>AI</strong> every day to build faster and smarter.
           </motion.p>
 
           <motion.div className="actions" variants={item}>
