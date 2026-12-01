@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.js": "/cablo/static/js/main.744f0116.js",
+    "main.js": "/cablo/static/js/main.4fa808c6.js",
     "static/js/453.8463039d.chunk.js": "/cablo/static/js/453.8463039d.chunk.js",
     "static/media/ignite.png": "/cablo/static/media/ignite.6cd0473d7c91f1b07c34.png",
     "static/media/Screenshot (18).png": "/cablo/static/media/Screenshot (18).2962dc3ff8f5c6eddb3f.png",
@@ -12,12 +12,11 @@
     "static/media/moka-coffee.jpg": "/cablo/static/media/moka-coffee.d25d6decea25db36e5fb.jpg",
     "static/media/real-estate.jpg": "/cablo/static/media/real-estate.0c90bbdb7143432ade36.jpg",
     "static/media/medical-center.jpg": "/cablo/static/media/medical-center.0626c64dc5fdf1d23ea9.jpg",
-    "static/media/pfp.jpg": "/cablo/static/media/pfp.5e1a74cd9c2b503d0a3f.jpg",
     "index.html": "/cablo/index.html",
-    "main.744f0116.js.map": "/cablo/static/js/main.744f0116.js.map",
+    "main.4fa808c6.js.map": "/cablo/static/js/main.4fa808c6.js.map",
     "453.8463039d.chunk.js.map": "/cablo/static/js/453.8463039d.chunk.js.map"
   },
   "entrypoints": [
-    "static/js/main.744f0116.js"
+    "static/js/main.4fa808c6.js"
   ]
 }
