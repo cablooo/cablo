@@ -3,9 +3,9 @@ import React from 'react';
 import styled from 'styled-components';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
-import { faInstagram, faGithub, faXTwitter } from '@fortawesome/free-brands-svg-icons';
+import { socials } from './About';
 
-const EMAIL = 'yosking22@gmail.com';
+const EMAIL = 'yousefMBafa@outlook.com';
 
 const Footer = () => {
   return (
@@ -15,7 +15,7 @@ const Footer = () => {
           <h2>
             Let's <em>talk</em>
           </h2>
-          <span className="eyebrow">04 — Contact</span>
+          <span className="eyebrow">05 — Contact</span>
         </div>
 
         <motion.div
@@ -46,15 +46,11 @@ const Footer = () => {
         <div className="bottom">
           <span>© {new Date().getFullYear()} Yousef Bafayad</span>
           <div className="links">
-            <a href="https://github.com/cablooo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <FontAwesomeIcon icon={faGithub} />
-            </a>
-            <a href="https://x.com/T_cablo" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <FontAwesomeIcon icon={faXTwitter} />
-            </a>
-            <a href="https://www.instagram.com/i_cabloi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <FontAwesomeIcon icon={faInstagram} />
-            </a>
+            {socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                <FontAwesomeIcon icon={s.icon} />
+              </a>
+            ))}
           </div>
           <a href="#about" className="top">Back to top ↑</a>
         </div>

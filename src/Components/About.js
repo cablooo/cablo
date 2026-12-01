@@ -1,8 +1,7 @@
 import React from 'react';
-import pfp from '../imgs/pfp.jpg';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faInstagram, faGithub, faXTwitter } from '@fortawesome/free-brands-svg-icons';
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faLinkedin, faGithub, faXTwitter } from '@fortawesome/free-brands-svg-icons';
+import { faArrowRight, faArrowDown } from '@fortawesome/free-solid-svg-icons';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
@@ -18,16 +17,38 @@ const item = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease } },
 };
 
-const socials = [
+const codeLines = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.6 } },
+};
+
+const codeLine = {
+  hidden: { opacity: 0, x: -8 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease } },
+};
+
+export const socials = [
   { href: 'https://github.com/cablooo', icon: faGithub, label: 'GitHub' },
+  { href: 'https://www.linkedin.com/in/yousef-bafayad-9417991b3/', icon: faLinkedin, label: 'LinkedIn' },
   { href: 'https://x.com/T_cablo', icon: faXTwitter, label: 'X' },
-  { href: 'https://www.instagram.com/i_cabloi/', icon: faInstagram, label: 'Instagram' },
 ];
 
 const stats = [
   { value: '6+', label: 'Years coding' },
   { value: '10', label: 'Live projects' },
-  { value: '20+', label: 'Tools & technologies' },
+  { value: '2024', label: 'Freelancing since' },
+];
+
+// Each line is a list of [tokenType, text] pairs
+const profile = [
+  [['p', '{']],
+  [['k', '  "name"'], ['p', ': '], ['s', '"Yousef Bafayad"'], ['p', ',']],
+  [['k', '  "roles"'], ['p', ': ['], ['s', '"Full-Stack"'], ['p', ', '], ['s', '"Data"'], ['p', ', '], ['s', '"AI"'], ['p', '],']],
+  [['k', '  "studying"'], ['p', ': '], ['s', '"MIS @ University of Jeddah"'], ['p', ',']],
+  [['k', '  "freelance"'], ['p', ': '], ['s', '"Mostaql · 2024 → now"'], ['p', ',']],
+  [['k', '  "location"'], ['p', ': '], ['s', '"Jeddah, KSA"'], ['p', ',']],
+  [['k', '  "available"'], ['p', ': '], ['b', 'true']],
+  [['p', '}'], ['cursor', '']],
 ];
 
 const About = () => {
@@ -49,20 +70,25 @@ const About = () => {
           </motion.h1>
 
           <motion.p className="lead" variants={item}>
-            I'm 19, from Saudi Arabia, and I study MIS (Management Information Systems)
-            at university. I started coding at 13 — about <strong>6 years</strong> ago —
-            and grew from front-end into a <strong>full-stack developer</strong> who builds
-            the whole product: interfaces, APIs and databases. I also{' '}
-            <strong>analyze data</strong> with Python, SQL and spreadsheets, and I use{' '}
-            <strong>AI</strong> every day to build faster and smarter.
+            I'm 19, from Jeddah, Saudi Arabia. I study MIS (Management Information Systems)
+            at the <strong>University of Jeddah</strong> and work as a freelance developer on
+            Mostaql. I started coding at 13 — about <strong>6 years</strong> ago — and grew
+            from front-end into a <strong>full-stack developer</strong> who builds the whole
+            product: interfaces, APIs and databases. I also <strong>analyze data</strong> with
+            Python, SQL and spreadsheets, and I use <strong>AI</strong> every day to build
+            faster and smarter.
           </motion.p>
 
           <motion.div className="actions" variants={item}>
             <a href="#work" className="btn primary">
               View my work <FontAwesomeIcon icon={faArrowRight} />
             </a>
-            <a href="#contact" className="btn ghost">
-              Get in touch
+            <a
+              href={`${process.env.PUBLIC_URL}/CV_Yousef_Bafayad.pdf`}
+              className="btn ghost down"
+              download
+            >
+              Download CV <FontAwesomeIcon icon={faArrowDown} />
             </a>
           </motion.div>
 
@@ -83,16 +109,37 @@ const About = () => {
 
         <motion.div
           className="portrait"
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease, delay: 0.3 }}
         >
-          <div className="frame">
-            <img src={pfp} alt="Yousef Bafayad" draggable="false" />
+          <div className="editor">
+            <div className="bar">
+              <span /><span /><span />
+              <div className="tab">about-me.json</div>
+            </div>
+            <motion.pre
+              className="code"
+              variants={codeLines}
+              initial="hidden"
+              animate="visible"
+              aria-label="Profile summary"
+            >
+              {profile.map((tokens, i) => (
+                <motion.div key={i} className="ln" variants={codeLine}>
+                  <span className="num">{i + 1}</span>
+                  <code>
+                    {tokens.map(([type, text], j) => (
+                      <span key={j} className={`t-${type}`}>{text}</span>
+                    ))}
+                  </code>
+                </motion.div>
+              ))}
+            </motion.pre>
           </div>
           <div className="tag">
             <span className="mono">Based in</span>
-            <span>Saudi Arabia</span>
+            <span>Jeddah, Saudi Arabia</span>
           </div>
         </motion.div>
       </motion.div>
@@ -124,7 +171,7 @@ const StyledAbout = styled.section`
 
   .grid {
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: 1.25fr 1fr;
     gap: 4rem;
     align-items: center;
   }
@@ -141,6 +188,7 @@ const StyledAbout = styled.section`
     margin-bottom: 1.75rem;
 
     .line {
+      flex-shrink: 0;
       width: 2.5rem;
       height: 1px;
       background: var(--accent);
@@ -163,7 +211,7 @@ const StyledAbout = styled.section`
 
   .lead {
     max-width: 36rem;
-    font-size: 1.08rem;
+    font-size: 1.05rem;
     line-height: 1.75;
     color: var(--text-muted);
     margin-bottom: 2.5rem;
@@ -195,6 +243,7 @@ const StyledAbout = styled.section`
 
     &:hover { transform: translateY(-2px); }
     &:hover svg { transform: translateX(3px); }
+    &.down:hover svg { transform: translateY(2px); }
   }
 
   .primary {
@@ -232,51 +281,119 @@ const StyledAbout = styled.section`
     }
   }
 
+  /* ---------- Profile code card ---------- */
   .portrait {
     position: relative;
-    justify-self: end;
     width: 100%;
-    max-width: 400px;
+    max-width: 470px;
+    justify-self: end;
   }
 
-  .frame {
+  .editor {
     position: relative;
-    aspect-ratio: 4 / 5;
-    border-radius: 22px;
+    border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--border-strong);
-    background: var(--bg-elev);
+    background: linear-gradient(180deg, #141419, #0f0f13);
+    box-shadow:
+      0 40px 90px -35px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(255, 255, 255, 0.02) inset;
 
-    &::after {
+    &::before {
       content: '';
       position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(11, 11, 13, 0.55), transparent 45%);
+      inset: -40% -20% auto auto;
+      width: 70%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(142, 168, 255, 0.16), transparent 65%);
+      pointer-events: none;
+    }
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
+
+    > span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
     }
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(0.15) contrast(1.05);
-      transition: transform 1.2s var(--ease), filter 0.6s;
+    .tab {
+      margin-left: 0.9rem;
+      padding: 0.2rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+  }
+
+  .code {
+    margin: 0;
+    padding: 1.4rem 0 1.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1.95;
+    overflow-x: auto;
+  }
+
+  .ln {
+    display: flex;
+    padding-right: 1.25rem;
+
+    .num {
+      flex-shrink: 0;
+      width: 2.75rem;
+      padding-right: 1rem;
+      text-align: right;
+      color: var(--text-dim);
+      opacity: 0.6;
+      user-select: none;
     }
 
-    &:hover img {
-      transform: scale(1.04);
-      filter: grayscale(0) contrast(1.05);
+    code {
+      font-family: inherit;
+      white-space: pre;
     }
+  }
+
+  .t-p { color: var(--text-dim); }
+  .t-k { color: var(--text); }
+  .t-s { color: var(--accent); }
+  .t-b { color: #4ade80; }
+
+  .t-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.1em;
+    margin-left: 4px;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
   }
 
   .tag {
     position: absolute;
     left: -1.5rem;
-    bottom: 2rem;
+    bottom: -1.5rem;
     display: flex;
     flex-direction: column;
     padding: 0.8rem 1.1rem;
     border-radius: 12px;
-    background: rgba(18, 18, 22, 0.85);
+    background: rgba(18, 18, 22, 0.9);
     backdrop-filter: blur(10px);
     border: 1px solid var(--border-strong);
     font-size: 0.95rem;
@@ -290,6 +407,7 @@ const StyledAbout = styled.section`
     }
   }
 
+  /* ---------- Stats ---------- */
   .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -323,30 +441,31 @@ const StyledAbout = styled.section`
     }
   }
 
-  @media (max-width: 900px) {
-    padding-top: 7rem;
+  @media (max-width: 960px) {
+    padding-top: 7.5rem;
 
     .grid {
       grid-template-columns: 1fr;
-      gap: 3rem;
+      gap: 4rem;
     }
 
     .portrait {
       justify-self: start;
-      max-width: 320px;
-      order: -1;
+      max-width: 520px;
     }
 
-    .tag { left: auto; right: -1rem; }
+    .tag { left: auto; right: 1rem; }
 
-    .stats { margin-top: 3.5rem; }
+    .stats { margin-top: 4.5rem; }
   }
 
   @media (max-width: 480px) {
+    .kicker { font-size: 0.68rem; letter-spacing: 0.08em; }
+    .code { font-size: 0.74rem; }
+    .ln .num { width: 2.1rem; padding-right: 0.7rem; }
     .stat + .stat { padding-left: 1rem; }
     .stat .value { font-size: 2.1rem; }
     .stat .label { font-size: 0.65rem; }
-    .portrait { max-width: 240px; }
   }
 `;
 

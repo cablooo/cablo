@@ -16,7 +16,7 @@ const Projects = () => {
           <h2>
             Selected <em>work</em>
           </h2>
-          <span className="eyebrow">03 — Projects</span>
+          <span className="eyebrow">04 — Projects</span>
         </div>
 
         <div className="project-list">

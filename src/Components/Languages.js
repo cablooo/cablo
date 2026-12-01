@@ -46,7 +46,7 @@ const Languages = () => {
           <h2>
             Tools <em>I work with</em>
           </h2>
-          <span className="eyebrow">02 — Stack</span>
+          <span className="eyebrow">03 — Stack</span>
         </div>
 
         <div className="groups">

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 
 const links = [
   { href: '#services', label: 'What I do' },
+  { href: '#experience', label: 'Journey' },
   { href: '#stack', label: 'Stack' },
   { href: '#work', label: 'Work' },
   { href: '#contact', label: 'Contact' },
@@ -37,7 +38,7 @@ const Nav = () => {
             </li>
           ))}
         </ul>
-        <a className="cta" href="mailto:yosking22@gmail.com">
+        <a className="cta" href="mailto:yousefMBafa@outlook.com">
           <span className="dot" /> Available for work
         </a>
       </div>
@@ -130,9 +131,20 @@ const StyledNav = styled(motion.nav)`
     .cta { display: none; }
   }
 
-  @media (max-width: 560px) {
-    ul a { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
-    .logo { font-size: 1.35rem; }
+  @media (max-width: 640px) {
+    .inner { gap: 1rem; }
+    .logo { font-size: 1.35rem; flex-shrink: 0; }
+    ul {
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+    }
+    ul a {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
   }
 `;
 
