@@ -35,7 +35,7 @@ export const socials = [
 
 const stats = [
   { value: '6+', label: 'Years coding' },
-  { value: '10', label: 'Live projects' },
+  { value: '20', label: 'Live projects' },
   { value: '2024', label: 'Freelancing since' },
 ];
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import projectsData from '../data';
+import projectsData, { otherProjects } from '../data';
 import Project from './Project';
 import styled from 'styled-components';
 
@@ -28,7 +28,7 @@ const Projects = () => {
         {more.length > 0 && (
           <>
             <div className="sub-head">
-              <h3>More websites</h3>
+              <h3>More projects</h3>
               <span>{String(more.length).padStart(2, '0')} projects</span>
             </div>
 
@@ -69,6 +69,15 @@ const Projects = () => {
             </div>
           </>
         )}
+
+        <p className="also">
+          <span>Also live:</span>
+          {otherProjects.map((p) => (
+            <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer">
+              {p.name} <em>{p.note}</em>
+            </a>
+          ))}
+        </p>
       </div>
     </StyledProjects>
   );
@@ -216,6 +225,37 @@ const StyledProjects = styled.section`
     font-size: 0.85rem;
     color: var(--text-muted);
     transition: transform 0.4s var(--ease), background 0.3s, color 0.3s, border-color 0.3s;
+  }
+
+  .also {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem 1.4rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+
+    span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    a {
+      color: var(--text);
+      transition: color 0.25s;
+
+      em {
+        font-style: normal;
+        color: var(--text-dim);
+      }
+
+      &:hover { color: var(--accent); }
+    }
   }
 
   @media (max-width: 960px) {

@@ -6,7 +6,7 @@ import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 
 const ease = [0.22, 1, 0.36, 1];
 
-const Project = ({ index, name, description, url, stack = [], cover }) => {
+const Project = ({ index, name, description, url, repo, stack = [], cover }) => {
   const host = url.replace(/(^\w+:|^)\/\//, '').replace(/\/$/, '');
 
   return (
@@ -40,9 +40,16 @@ const Project = ({ index, name, description, url, stack = [], cover }) => {
               ))}
             </ul>
           ) : <span />}
-          <a className="visit" href={url} target="_blank" rel="noopener noreferrer">
-            Visit site <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
-          </a>
+          <div className="links">
+            {repo && (
+              <a className="source" href={repo} target="_blank" rel="noopener noreferrer">
+                Source
+              </a>
+            )}
+            <a className="visit" href={url} target="_blank" rel="noopener noreferrer">
+              Live demo <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+            </a>
+          </div>
         </div>
       </div>
     </StyledProject>
@@ -175,7 +182,23 @@ const StyledProject = styled(motion.article)`
     color: var(--text-muted);
   }
 
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .source {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    transition: color 0.25s;
+
+    &:hover { color: var(--text); }
+  }
+
   .visit {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
