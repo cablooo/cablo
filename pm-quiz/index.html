@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار إدارة المشاريع</title>
+<meta name="description" content="اختبار تجريبي لمادة إدارة المشاريع BUIS 211: 142 سؤال خيارات متعددة وصح وخطأ من سلايدات شابتر 4 و5 و6، مع التصحيح والشرح.">
+<meta property="og:title" content="اختبار إدارة المشاريع · BUIS 211">
+<meta property="og:description" content="142 سؤال خيارات متعددة وصح وخطأ من سلايدات شابتر 4 و5 و6، مع التصحيح والشرح.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2f4b5c">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eceef0);--mut:light-dark(#5d6873,#9da7b0);--line:light-dark(#e2e5e8,#283037);--soft:light-dark(#f3f5f6,#171c21);--acc:light-dark(#2f4b5c,#9cc0d4);--yel:#ffd84a;--ok:light-dark(#1d7550,#63c79d);--okb:light-dark(#e8f4ed,#11271d);--bad:light-dark(#b03c2c,#f2907f);--badb:light-dark(#fbece9,#2b1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","SF Arabic","Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+p{margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,4vw)}
+[dir=ltr]{text-align:left}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);padding-block:22px 14px}
+h1{font-size:clamp(32px,7vw,44px);line-height:1.05;margin:0;font-weight:700}
+.sub{color:var(--mut);margin:6px 0 12px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.row>b{font-size:13px;color:var(--mut);font-weight:600;width:44px}
+.chip{min-height:44px;padding:6px 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14.5px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+</style>
+<header>
+  <div class="wrap">
+    <h1>اختبر نفسك</h1>
+    <p class="sub">إدارة المشاريع · شابتر 4 و5 و6 · <span id="total">142</span> سؤال كلها من السلايدات</p>
+    <div class="row" id="fch">
+      <b>الشابتر</b>
+      <button class="chip" id="c-all" data-k="ch" data-v="all">الكل</button>
+      <button class="chip" id="c-4" data-k="ch" data-v="4">4 التكامل</button>
+      <button class="chip" id="c-5" data-k="ch" data-v="5">5 النطاق</button>
+      <button class="chip" id="c-6" data-k="ch" data-v="6">6 الجدول</button>
+      <button class="chip" id="c-w" data-k="ch" data-v="w">أخطائي <span id="wc">0</span></button>
+    </div>
+    <div class="row" id="ft">
+      <b>النوع</b>
+      <button class="chip" id="t-all" data-k="t" data-v="all">الكل</button>
+      <button class="chip" id="t-m" data-k="t" data-v="m">خيارات متعددة</button>
+      <button class="chip" id="t-t" data-k="t" data-v="t">صح وخطأ</button>
+    </div>
+    <div class="row" id="fn">
+      <b>العدد</b>
+      <button class="chip" id="n-10" data-k="n" data-v="10">10</button>
+      <button class="chip" id="n-20" data-k="n" data-v="20">20</button>
+      <button class="chip" id="n-all" data-k="n" data-v="all">كل الأسئلة</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding-block:18px 26px}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,28px);background:var(--bg)}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.bar{height:6px;background:var(--soft);border-radius:9px;margin:12px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tag{background:var(--soft);border-radius:999px;padding:2px 11px;font-size:13px;color:var(--mut)}
+.q{font-size:clamp(19px,4.8vw,23px);line-height:1.42;font-weight:700;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:54px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font-size:16px;line-height:1.45;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.k{flex:none;width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok .k{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--badb)}.opt.bad .k{background:var(--bad);color:var(--bg)}
+.opt.dim{opacity:.5}
+.tf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tf .opt{flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:88px;font-size:20px;font-weight:700}
+.tf .opt small{font-weight:500;font-size:14px;color:var(--mut)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:15.5px;display:grid;gap:6px}
+.fb h3{margin:0;font-size:17px}
+.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb .ans{font-weight:700}
+.next{margin-top:16px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:var(--bg);font-weight:700;font-size:17px;cursor:pointer}
+.ghost{margin-top:16px;width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:16px;cursor:pointer}
+.hint{display:none;color:var(--mut);font-size:13px;margin-top:12px;text-align:center}
+@media (hover:hover){.hint{display:block}}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 8px}
+.slab{background:var(--yel);color:#101418;font-weight:800;font-size:clamp(40px,11vw,58px);line-height:1;padding:10px 18px;border-radius:12px}
+.pct{font-size:26px;font-weight:700}
+.msg{color:var(--mut)}
+.mh{font-size:17px;margin:20px 0 10px}
+.miss{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.miss li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:15px}
+.miss .qq{font-weight:600}
+.yours{color:var(--bad)}.right{color:var(--ok);font-weight:600}
+.why{color:var(--mut);font-size:14px}
+.nw{white-space:nowrap}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 10px}
+.big{font-size:20px;font-weight:700;margin:6px 0}
+</style>
+<main class="wrap">
+  <div class="card" id="card" aria-live="polite"><p class="msg">جاري تحميل الأسئلة…</p></div>
+</main>
+
+<style>
+.bank{padding-bottom:44px}
+.bank summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.bank ol{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:12px}
+.bank li{font-size:15px}
+.bank .ba{color:var(--ok);font-weight:600}
+.note{color:var(--mut);font-size:13px;margin-top:6px}
+</style>
+<section class="wrap bank">
+  <details>
+    <summary>كل الأسئلة مع إجاباتها</summary>
+    <ol id="bank-list"></ol>
+  </details>
+  <p class="note">الأخطاء تنحفظ في جهازك عشان تراجعها بعدين.</p>
+</section>
+
+<script>
+{
+const Q=[
+{id:"4m01",ch:4,t:"m",q:"A document that formally recognizes the existence of a project and provides direction on the project's objectives and management is the:",o:["Project charter","Project management plan","Business case","Project scope statement"],a:0,x:"الـ Project charter يعترف رسمياً بوجود المشروع، وهو أهم مخرج لمرحلة البدء.",s:24},
+{id:"4m02",ch:4,t:"m",q:"Which document is used to coordinate all project planning documents and help guide a project's execution and control?",o:["Project management plan","Project charter","Assumption log","Issue log"],a:0,x:"خطة إدارة المشروع تنسّق كل وثائق التخطيط وتوجّه التنفيذ والتحكم.",s:26},
+{id:"4m03",ch:4,t:"m",q:"When focusing on broad organizational needs, which of the following is NOT one of the important criteria for selecting projects?",o:["Technology","Need","Funding","Will"],a:0,x:"المعايير الثلاثة هي Need و Funding و Will.",s:11},
+{id:"4m04",ch:4,t:"m",q:"IT projects can be categorized based on whether they respond to a problem, an opportunity, or a:",o:["Directive","Budget","Contract","Milestone"],a:0,x:"التصنيف حسب: مشكلة أو فرصة أو توجيه، ومدة المشروع ومتى نحتاجه، وأولويته.",s:12},
+{id:"4m05",ch:4,t:"m",q:"NPV analysis calculates the expected net monetary gain or loss from a project by:",o:["Discounting all expected future cash inflows and outflows to the present point in time","Adding all future cash flows without discounting","Dividing total benefits by total costs","Finding the year when benefits overtake costs"],a:0,x:"الـ NPV يرجّع كل الفلوس الداخلة والطالعة في المستقبل لقيمتها اليوم.",s:14},
+{id:"4m06",ch:4,t:"m",q:"Two projects have the same total cash flow of $5,000. Project 1 has an NPV of $2,316 and Project 2 has an NPV of $3,201. Which project is preferred?",o:["Project 2","Project 1","Both, because their totals are equal","Neither, because their totals are equal"],a:0,x:"المجموع متساوي، لكن الـ NPV مختلف بسبب القيمة الزمنية للنقود، والمفضّل اللي الـ NPV حقه أعلى.",s:15},
+{id:"4m07",ch:4,t:"m",q:"Which formula is used to calculate ROI?",o:["(total discounted benefits − total discounted costs) / discounted costs","total discounted benefits − total discounted costs","discounted costs / discounted benefits","total benefits / number of years"],a:0,x:"هذا قانون الـ ROI. أما الطرح بدون قسمة فهو الـ NPV.",s:18},
+{id:"4m08",ch:4,t:"m",q:"The discount rate that makes the NPV equal to zero is the:",o:["Internal rate of return (IRR)","Required rate of return","Discount factor","Payback period"],a:0,x:"الـ IRR هو نسبة الخصم اللي تخلي الـ NPV يساوي صفر.",s:18},
+{id:"4m09",ch:4,t:"m",q:"The minimum acceptable rate of return on an investment for projects is called the:",o:["Required rate of return","Internal rate of return","Discount rate","Payback period"],a:0,x:"الـ required rate of return هو أقل عائد تقبله المنظمة على المشروع.",s:18},
+{id:"4m10",ch:4,t:"m",q:"A project has total discounted benefits of $516,000 and total discounted costs of $243,200. What is its NPV?",o:["$272,800","$759,200","$243,200","$516,000"],a:0,x:"الـ NPV = الفوائد المخصومة − التكاليف المخصومة = 516,000 − 243,200 = 272,800.",s:16},
+{id:"4m11",ch:4,t:"m",q:"A project has total discounted benefits of $516,000 and total discounted costs of $243,200. What is its ROI?",o:["112%","212%","53%","47%"],a:0,x:"ROI = (516,000 − 243,200) / 243,200 = 112%.",s:16},
+{id:"4m12",ch:4,t:"m",q:"A project's cumulative discounted benefits minus costs are (140,000) in Year 0, 8,800 in Year 1, 146,400 in Year 2 and 272,800 in Year 3. In which year does payback occur?",o:["Year 1","Year 0","Year 2","Year 3"],a:0,x:"الـ payback لما الفوائد التراكمية تساوي التكاليف، وهذا صار في Year 1 لما الرقم التراكمي صار موجب.",s:16},
+{id:"4m13",ch:4,t:"m",q:"In a weighted scoring model, the weights assigned to the criteria must add up to:",o:["100%","10","50%","The number of projects"],a:0,x:"تعطي كل معيار وزن بالنسبة، ومجموع الأوزان 100%.",s:21},
+{id:"4m14",ch:4,t:"m",q:"In a weighted scoring model, a project scores 90 on a criterion weighted 25% and 70 on a criterion weighted 20%. How much do these two criteria add to its total weighted score?",o:["36.5","160","45","80"],a:0,x:"تضرب الدرجة في الوزن: 90 × 25% = 22.5 و 70 × 20% = 14، والمجموع 36.5.",s:21},
+{id:"4m15",ch:4,t:"m",q:"Who developed the balanced scorecard approach?",o:["Robert Kaplan and David Norton","Eliyahu M. Goldratt","Shawn Anchor","Fraser Bullock"],a:0,x:"الـ balanced scorecard طوّره Robert Kaplan و David Norton.",s:23},
+{id:"4m16",ch:4,t:"m",q:"Which of the following is an input for developing a project charter?",o:["Business case","Lessons-learned register","Work performance reports","Accepted deliverables"],a:0,x:"مدخلات الميثاق: business case و benefits management plan و agreements و EEF و OPA.",s:25},
+{id:"4m17",ch:4,t:"m",q:"Knowledge that is 'difficult to express and highly personal' is called:",o:["Tacit knowledge","Explicit knowledge","Configuration knowledge","Strategic knowledge"],a:0,x:"الضمنية صعب تعبّر عنها وشخصية، أما الصريحة فسهلة تنشرح وتنحفظ.",s:34},
+{id:"4m18",ch:4,t:"m",q:"A formal group of people responsible for approving or rejecting changes on a project is the:",o:["Change control board (CCB)","IT steering committee","Project sponsor","Configuration management team"],a:0,x:"الـ CCB يعتمد أو يرفض التغييرات، ويعطي إرشادات لطلبات التغيير ويقيّمها.",s:41},
+{id:"4m19",ch:4,t:"m",q:"Configuration management ensures that:",o:["The descriptions of the project's products are correct and complete","All changes are approved by top management","The project finishes on time","The project charter is signed"],a:0,x:"إدارة الإعدادات تضمن إن وصف منتجات المشروع صحيح وكامل.",s:42},
+{id:"4m20",ch:4,t:"m",q:"A starting point, a measurement, or an observation that is documented so it can be used for future comparison is a:",o:["Baseline","Milestone","Variance","Deliverable"],a:0,x:"الـ baseline نقطة بداية موثّقة للمقارنة، وخطة المشروع هي اللي تعطيها.",s:36},
+{id:"4m21",ch:4,t:"m",q:"In the IEEE software project management plan (SPMP), the risk management plan is part of the:",o:["Managerial Process Plan","Supporting Process Plans","Technical Process Plans","Project Organization"],a:0,x:"خطة المخاطر تحت Managerial Process Plan.",s:27},
+{id:"4m22",ch:4,t:"m",q:"In the IEEE software project management plan (SPMP), the configuration management plan and the quality assurance plan are part of the:",o:["Supporting Process Plans","Managerial Process Plan","Technical Process Plans","Overview"],a:0,x:"إدارة الإعدادات وضمان الجودة تحت Supporting Process Plans.",s:27},
+{id:"4m23",ch:4,t:"m",q:"Which of the following is an output of managing project knowledge?",o:["Lessons learned register","Issue log","Approved change requests","Assumption log"],a:0,x:"مخرج Manage project knowledge هو الـ lessons learned register.",s:4},
+{id:"4m24",ch:4,t:"m",q:"On which part of a project is the majority of time and money usually spent?",o:["Execution","Initiation","Planning","Closing"],a:0,x:"أغلب الوقت والفلوس تنصرف في التنفيذ.",s:28},
+{id:"4m25",ch:4,t:"m",q:"Which of the following is NOT a main objective of performing integrated change control?",o:["Preventing all changes from happening","Influencing the factors that create changes to ensure they are beneficial","Determining that a change has occurred","Managing actual changes as they occur"],a:0,x:"الأهداف الثلاثة ما فيها منع التغيير.",s:39},
+{id:"4m26",ch:4,t:"m",q:"To close a project or phase, you must finalize all activities and transfer the ______ work to the appropriate people.",o:["completed or cancelled","approved only","outsourced","planned"],a:0,x:"في الإغلاق تخلّص كل الأنشطة وتسلّم الشغل المكتمل أو الملغي.",s:45},
+{id:"4m27",ch:4,t:"m",q:"Which of the following are project execution tools and techniques?",o:["Expert judgment, meetings, and project management information systems","SWOT analysis, NPV, and ROI","Decomposition and rolling wave planning","Inspection and sign-off"],a:0,x:"أدوات التنفيذ: expert judgment و meetings و PMIS.",s:33},
+{id:"4m28",ch:4,t:"m",q:"According to the 2015 PMI report, what percentage of organizations were considered high performers?",o:["12%","19%","49%","72.4%"],a:0,x:"بس 12% كانوا high performers، والنسبة ما تغيّرت.",s:31},
+{id:"4m29",ch:4,t:"m",q:"In the planning process for selecting IT projects, which stage documents key business processes that could benefit from information technology?",o:["Business area analysis","Information technology strategy planning","Project planning","Resource allocation"],a:0,x:"Business area analysis توثّق العمليات المهمة اللي ممكن تستفيد من IT.",s:8},
+{id:"4m30",ch:4,t:"m",q:"In the modern view of change control, project management is:",o:["A process of constant communication and negotiation","Doing exactly what was planned, on time and within budget","Avoiding all changes","The responsibility of the CCB only"],a:0,x:"النظرة الحديثة: تواصل وتفاوض مستمر، والتغيير غالباً مفيد فنخطط له.",s:40},
+{id:"4m31",ch:4,t:"m",q:"For the 2002 Salt Lake City Winter Olympics, the SLOC used which software-based system with a cascading color-coded WBS?",o:["Primavera","Microsoft Project","MindView","Excel"],a:0,x:"استخدموا نظام Primavera، وأخذوا جائزة PMI Project of the Year.",s:37},
+{id:"4t01",ch:4,t:"t",q:"Project integration management is the same thing as software integration.",a:false,x:"لا، إدارة التكامل مو دمج برامج.",s:2},
+{id:"4t02",ch:4,t:"t",q:"Projects with a positive NPV should be considered if financial value is a key criterion.",a:true,x:"صح، والمشروع اللي الـ NPV حقه أعلى هو المفضّل.",s:14},
+{id:"4t03",ch:4,t:"t",q:"Projects with lower NPVs are preferred.",a:false,x:"المفضّل اللي الـ NPV حقه أعلى.",s:14},
+{id:"4t04",ch:4,t:"t",q:"The lower the ROI, the better.",a:false,x:"العكس: كل ما زاد الـ ROI كان أفضل.",s:18},
+{id:"4t05",ch:4,t:"t",q:"Payback occurs when the net cumulative discounted benefits equal the costs.",a:true,x:"صح، وفي الرسم هي نقطة تقاطع خط الفوائد التراكمية مع خط التكاليف التراكمية.",s:19},
+{id:"4t06",ch:4,t:"t",q:"Some organizations refer to the investment year as Year 0 and do not discount costs in Year 0.",a:true,x:"صح، بعض المنظمات تسمي سنة الاستثمار Year 0 وما تخصم تكاليفها.",s:17},
+{id:"4t07",ch:4,t:"t",q:"Key project stakeholders should sign the project charter to acknowledge agreement on the need and intent of the project.",a:true,x:"صح، التوقيع يأكد إنهم متفقين على حاجة المشروع والهدف منه.",s:24},
+{id:"4t08",ch:4,t:"t",q:"Plans created in the other knowledge areas are separate from the project management plan and are not part of it.",a:false,x:"الخطط الثانية أجزاء فرعية من خطة إدارة المشروع.",s:26},
+{id:"4t09",ch:4,t:"t",q:"Explicit knowledge is difficult to express and highly personal.",a:false,x:"هذا وصف الـ tacit. الـ explicit سهلة تنشرح وتنحفظ.",s:34},
+{id:"4t10",ch:4,t:"t",q:"In the former view of change control, changes are often beneficial and the project team should plan for them.",a:false,x:"هذي النظرة الحديثة. القديمة: نفّذ اللي انخطط له بالضبط.",s:40},
+{id:"4t11",ch:4,t:"t",q:"Project planning and execution are intertwined and inseparable activities.",a:true,x:"صح، والوظيفة الأساسية للخطة إنها توجّه التنفيذ.",s:29},
+{id:"4t12",ch:4,t:"t",q:"On small projects, the project manager may be required to perform some of the technical work or mentor team members.",a:true,x:"صح، أما في المشاريع الكبيرة فلازم يفهم مجال العمل والتطبيق.",s:32},
+{id:"4t13",ch:4,t:"t",q:"In agile environments, the expectations of the project manager change completely.",a:false,x:"التوقعات ما تتغير، لكن التخطيط والتسليم التفصيلي يتفوّض للفريق.",s:48},
+{id:"4t14",ch:4,t:"t",q:"Knowledge management should be done only after projects are completed.",a:false,x:"إدارة المعرفة تكون قبل وأثناء وبعد المشروع.",s:34},
+{id:"4t15",ch:4,t:"t",q:"The Phoenix payroll system was one of the most successful government-managed IT implementations.",a:false,x:"العكس: كان من أسوأ المشاريع الحكومية، وموظفين انصرف لهم أقل أو أكثر أو ما انصرف لهم أبداً.",s:5},
+{id:"4t16",ch:4,t:"t",q:"Project managers may still need to break the rules to meet project goals, and senior managers must support those actions.",a:true,x:"صح، المدير ممكن يكسر القواعد عشان يحقق الأهداف، والإدارة العليا لازم تدعمه.",s:30},
+{id:"5m01",ch:5,t:"m",q:"All the work involved in creating the products of the project and the processes used to create them is called:",o:["Scope","A deliverable","The WBS","A requirement"],a:0,x:"هذا تعريف الـ scope.",s:2},
+{id:"5m02",ch:5,t:"m",q:"Which of the following is an example of a deliverable?",o:["Meeting minutes","Scope creep","Variance","Benchmarking"],a:0,x:"المخرجات مثل hardware و software ووثائق التخطيط ومحاضر الاجتماعات.",s:2},
+{id:"5m03",ch:5,t:"m",q:"Which process involves formalizing acceptance of the project deliverables?",o:["Validate scope","Control scope","Define scope","Collect requirements"],a:0,x:"Validate scope هي القبول الرسمي للمخرجات.",s:3},
+{id:"5m04",ch:5,t:"m",q:"Which process involves subdividing the major project deliverables into smaller, more manageable components?",o:["Create WBS","Define scope","Plan scope management","Validate scope"],a:0,x:"Create WBS تقسّم المخرجات الكبيرة لأجزاء أصغر.",s:3},
+{id:"5m05",ch:5,t:"m",q:"Which process reviews the project charter, requirements documents, and organizational process assets to create a scope statement?",o:["Define scope","Collect requirements","Create WBS","Control scope"],a:0,x:"Define scope هي اللي تطلع الـ scope statement.",s:3},
+{id:"5m06",ch:5,t:"m",q:"The main tool or technique for creating a WBS is:",o:["Decomposition","Inspection","Product analysis","Benchmarking"],a:0,x:"الـ decomposition تقسيم المخرجات لقطع أصغر.",s:15},
+{id:"5m07",ch:5,t:"m",q:"A task at the lowest level of the WBS is called a:",o:["Work package","Milestone","Summary task","Deliverable"],a:0,x:"الـ work package هو المهمة في أدنى مستوى.",s:15},
+{id:"5m08",ch:5,t:"m",q:"The scope baseline includes:",o:["The approved project scope statement, the WBS, and the WBS dictionary","The project charter, business case, and agreements","Requirements documentation and the RTM","Accepted deliverables and change requests"],a:0,x:"الـ scope baseline ثلاث وثائق: الـ scope statement المعتمدة والـ WBS وقاموسها.",s:15},
+{id:"5m09",ch:5,t:"m",q:"Generating ideas by comparing specific project practices or product characteristics to those of other projects or products is:",o:["Benchmarking","Observation","Prototyping","Focus groups"],a:0,x:"هذا تعريف الـ benchmarking.",s:8},
+{id:"5m10",ch:5,t:"m",q:"A table that lists requirements, their attributes, and their status to ensure that all requirements are addressed is the:",o:["Requirements traceability matrix (RTM)","WBS dictionary","Project scope statement","Requirements management plan"],a:0,x:"الـ RTM يتأكد إن كل المتطلبات انعملت.",s:10},
+{id:"5m11",ch:5,t:"m",q:"The relative cost to correct a software defect is highest in which phase?",o:["Pre-product release","Design and architecture","Implementation","Integration testing"],a:0,x:"التكلفة تزيد من 100 في التصميم لين 3,000 قبل الإطلاق.",s:9},
+{id:"5m12",ch:5,t:"m",q:"Which WBS approach starts with the largest items of the project and breaks them down?",o:["Top-down approach","Bottom-up approach","Analogy approach","Mind mapping"],a:0,x:"Top-down من الكبير للصغير، و Bottom-up يبدأ بالمهام المحددة.",s:21},
+{id:"5m13",ch:5,t:"m",q:"Which WBS approach reviews WBSs of similar projects and tailors them to your project?",o:["Analogy approach","Using guidelines","Top-down approach","Bottom-up approach"],a:0,x:"الـ analogy تاخذ WBS مشروع مشابه وتعدّلها.",s:21},
+{id:"5m14",ch:5,t:"m",q:"Which organization is given as an example of providing guidelines for preparing WBSs?",o:["U.S. Department of Defense (DOD)","PMI","OECD","IEEE"],a:0,x:"وزارة الدفاع الأمريكية DOD تعطي إرشادات لكتابة الـ WBS.",s:21},
+{id:"5m15",ch:5,t:"m",q:"Which approach uses branches radiating out from a core idea to structure thoughts and ideas?",o:["Mind mapping","Analogy approach","Top-down approach","Using guidelines"],a:0,x:"الـ mind mapping فروع تطلع من فكرة مركزية.",s:21},
+{id:"5m16",ch:5,t:"m",q:"The tendency for project scope to keep getting bigger and bigger is called:",o:["Scope creep","Variance","Decomposition","Scope validation"],a:0,x:"الـ scope creep يعني تضخّم النطاق.",s:29},
+{id:"5m17",ch:5,t:"m",q:"Scope validation acceptance is often achieved by:",o:["A customer inspection and then sign-off on key deliverables","A vote of the change control board","A forward pass through the network diagram","Benchmarking against other projects"],a:0,x:"القبول غالباً يكون بفحص العميل ثم توقيعه على المخرجات المهمة.",s:29},
+{id:"5m18",ch:5,t:"m",q:"The difference between planned and actual performance is called:",o:["Variance","Slack","Scope creep","Baseline"],a:0,x:"الـ variance هو الفرق بين المخطط والفعلي.",s:32},
+{id:"5m19",ch:5,t:"m",q:"Which of the following is an important element of a project scope statement?",o:["Product user acceptance criteria","Change control board members","The critical path","The discount rate"],a:0,x:"أهم عناصرها: وصف نطاق المنتج، ومعايير قبول المستخدم، وتفاصيل المخرجات.",s:12},
+{id:"5m20",ch:5,t:"m",q:"Which company spent $170 million on an intranet project before terminating it?",o:["McDonald's","FoxMeyer Drug","Google","Capital One"],a:0,x:"McDonald's بدأت المشروع في 2001 وألغته بعد ما صرفت 170 مليون دولار.",s:30},
+{id:"5m21",ch:5,t:"m",q:"Scope creep and an overemphasis on technology for technology's sake resulted in the bankruptcy of:",o:["FoxMeyer Drug","McDonald's","Dyson","Samsung"],a:0,x:"FoxMeyer Drug أفلست بسبب تضخّم النطاق والتركيز على التقنية لأجل التقنية.",s:30},
+{id:"5m22",ch:5,t:"m",q:"For every dollar spent on projects and programs, what percentage is wasted due to poor requirements management?",o:["5.1%","12%","19%","53%"],a:0,x:"5.1% من كل دولار ينهدر بسبب سوء إدارة المتطلبات.",s:14},
+{id:"5m23",ch:5,t:"m",q:"Which tool and technique is used to validate scope?",o:["Inspection","Decomposition","Product analysis","Prototypes"],a:0,x:"أدوات Validate scope هي inspection و decision making.",s:4},
+{id:"5m24",ch:5,t:"m",q:"In an agile environment, when do stakeholders define and approve the detailed scope?",o:["Before the start of each iteration","Only once at the start of the project","After the project is closed","Never"],a:0,x:"قبل كل iteration، ويطلع منتج قابل للاستخدام في نهاية كل iteration.",s:36},
+{id:"5m25",ch:5,t:"m",q:"Which statement about the WBS is correct?",o:["Each WBS item is the responsibility of only one individual","A unit of work should appear in several places in the WBS","The WBS should serve top management first","The WBS must never change"],a:0,x:"كل عنصر مسؤول عنه شخص واحد بس، حتى لو يشتغل عليه كثير.",s:27},
+{id:"5m26",ch:5,t:"m",q:"As time progresses, the scope of a project should become:",o:["More clear and specific","More vague","Bigger and bigger","Fixed and unchangeable"],a:0,x:"النطاق يصير أوضح وأدق مع الوقت.",s:12},
+{id:"5t01",ch:5,t:"t",q:"Project scope management ensures that the project addresses all the work required, and only the work required.",a:true,x:"صح، هذا ملخص إدارة النطاق.",s:37},
+{id:"5t02",ch:5,t:"t",q:"A work package is a task at the highest level of the WBS.",a:false,x:"الـ work package في أدنى مستوى في الـ WBS.",s:15},
+{id:"5t03",ch:5,t:"t",q:"The WBS is a deliverable-oriented grouping of the work involved in a project that defines the total scope of the project.",a:true,x:"صح، هذا تعريف الـ WBS.",s:15},
+{id:"5t04",ch:5,t:"t",q:"As time progresses, the scope of a project should become more clear and specific.",a:true,x:"صح، الميثاق يكون عام، وكل نسخة من الـ scope statement تصير أدق.",s:12},
+{id:"5t05",ch:5,t:"t",q:"The work content of a WBS item is the sum of the WBS items above it.",a:false,x:"شغل العنصر هو مجموع العناصر اللي تحته، مو اللي فوقه.",s:27},
+{id:"5t06",ch:5,t:"t",q:"A unit of work should appear in more than one place in the WBS.",a:false,x:"وحدة الشغل تظهر في مكان واحد بس.",s:27},
+{id:"5t07",ch:5,t:"t",q:"Project team members should be involved in developing the WBS to ensure consistency and buy-in.",a:true,x:"صح، مشاركة الفريق تضمن الاتساق والقبول.",s:28},
+{id:"5t08",ch:5,t:"t",q:"Scope validation involves formal acceptance of the completed project deliverables.",a:true,x:"صح، هذا تعريف الـ scope validation.",s:29},
+{id:"5t09",ch:5,t:"t",q:"The scope management plan and the requirements management plan are the same document.",a:false,x:"هما مخرجين مختلفين لـ Plan scope management.",s:5},
+{id:"5t10",ch:5,t:"t",q:"Project management software helps in creating a WBS, which is the basis for creating a Gantt chart.",a:true,x:"صح، برامج إدارة المشاريع تساعد في بناء الـ WBS، وهي أساس الـ Gantt chart.",s:35},
+{id:"5t11",ch:5,t:"t",q:"The WBS must be a rigid tool that does not accommodate changes.",a:false,x:"لازم تكون مرنة تتقبل التغيير، مع بقاء التحكم حسب الـ scope statement.",s:28},
+{id:"5t12",ch:5,t:"t",q:"To improve user input, users should be located away from the developers.",a:false,x:"العكس: خل المستخدمين جنب المطورين.",s:33},
+{id:"5t13",ch:5,t:"t",q:"Mind-mapping software cannot be used to develop a WBS.",a:false,x:"العكس: برامج الخرائط الذهنية تفيد في بناء الـ WBS.",s:35},
+{id:"5t14",ch:5,t:"t",q:"In Validate scope, verified deliverables are an input and accepted deliverables are an output.",a:true,x:"صح، يدخل verified deliverables ويطلع accepted deliverables.",s:4},
+{id:"5t15",ch:5,t:"t",q:"53 percent of survey respondents had the resources in place to do requirements management properly.",a:false,x:"اللي عندهم الموارد 49%، أما 53% فما استخدموا عملية رسمية للتحقق من المتطلبات.",s:7},
+{id:"5t16",ch:5,t:"t",q:"The WBS dictionary is a document that describes detailed information about each WBS item.",a:true,x:"صح، لأن كثير من مهام الـ WBS غامضة.",s:25},
+{id:"6m01",ch:6,t:"m",q:"Which of the following has the least amount of flexibility, because it passes no matter what happens on a project?",o:["Time","Scope","Cost","Quality"],a:0,x:"الوقت أقل شي فيه مرونة، يمشي مهما صار.",s:2},
+{id:"6m02",ch:6,t:"m",q:"A significant event that normally has no duration is a:",o:["Milestone","Activity","Work package","Buffer"],a:0,x:"الـ milestone حدث مهم عادةً ما له مدة.",s:8},
+{id:"6m03",ch:6,t:"m",q:"Dependencies that are inherent in the nature of the work being performed, sometimes called hard logic, are:",o:["Mandatory dependencies","Discretionary dependencies","External dependencies","Free dependencies"],a:0,x:"الإجبارية من طبيعة الشغل نفسه، وهي hard logic.",s:10},
+{id:"6m04",ch:6,t:"m",q:"Dependencies defined by the project team, sometimes called soft logic, that should be used with care are:",o:["Discretionary dependencies","Mandatory dependencies","External dependencies","Hard dependencies"],a:0,x:"الاختيارية يحددها الفريق، واستخدمها بحذر لأنها ممكن تقيّد الجدول بعدين.",s:10},
+{id:"6m05",ch:6,t:"m",q:"Dependencies that involve relationships between project and non-project activities are:",o:["External dependencies","Mandatory dependencies","Discretionary dependencies","Internal dependencies"],a:0,x:"الخارجية علاقة بين نشاط في المشروع ونشاط برا المشروع.",s:10},
+{id:"6m06",ch:6,t:"m",q:"In the arrow diagramming method (activity-on-arrow), activities are represented by:",o:["Arrows","Boxes","Diamonds","Bars"],a:0,x:"في الـ AOA النشاط سهم، والدوائر نقاط البداية والنهاية.",s:13},
+{id:"6m07",ch:6,t:"m",q:"Which dependencies does the arrow diagramming method (AOA) show?",o:["Only finish-to-start","Only start-to-start","Only finish-to-finish","Only start-to-finish"],a:0,x:"الـ AOA يعرض finish-to-start بس.",s:13},
+{id:"6m08",ch:6,t:"m",q:"In the precedence diagramming method (PDM), activities are represented by:",o:["Boxes","Arrows","Diamonds","Gantt bars"],a:0,x:"في الـ PDM النشاط صندوق.",s:13},
+{id:"6m09",ch:6,t:"m",q:"'Task B cannot start until task A starts' describes which dependency?",o:["Start-to-start (SS)","Finish-to-start (FS)","Finish-to-finish (FF)","Start-to-finish (SF)"],a:0,x:"SS: الثاني ما يبدأ إلا لما الأول يبدأ.",s:14},
+{id:"6m10",ch:6,t:"m",q:"'Task B cannot finish until task A starts' describes which dependency?",o:["Start-to-finish (SF)","Finish-to-start (FS)","Start-to-start (SS)","Finish-to-finish (FF)"],a:0,x:"SF: الثاني ما يخلص إلا لما الأول يبدأ.",s:14},
+{id:"6m11",ch:6,t:"m",q:"'Task B cannot finish until task A finishes' describes which dependency?",o:["Finish-to-finish (FF)","Finish-to-start (FS)","Start-to-start (SS)","Start-to-finish (SF)"],a:0,x:"FF: الثاني ما يخلص إلا لما الأول يخلص.",s:14},
+{id:"6m12",ch:6,t:"m",q:"A network diagram has four paths: A-D-H-J = 14 days, B-E-H-J = 16 days, B-F-J = 9 days and C-G-I-J = 14 days. Which path is the critical path?",o:["B-E-H-J","A-D-H-J","C-G-I-J","B-F-J"],a:0,x:"المسار الحرج أطول مسار، و B-E-H-J هو الأطول بـ 16 يوم.",s:26},
+{id:"6m13",ch:6,t:"m",q:"The critical path is:",o:["The longest path through the network diagram, with the least amount of slack","The shortest path, with the most slack","The path with the most activities","The path with the most expensive activities"],a:0,x:"المسار الحرج أطول مسار وأقلها slack.",s:25},
+{id:"6m14",ch:6,t:"m",q:"The amount of time an activity can be delayed without delaying the early start of any immediately following activities is:",o:["Free slack","Total slack","A feeding buffer","Effort"],a:0,x:"الـ free slack ما يأخّر البداية المبكرة للنشاط اللي بعده مباشرة.",s:28},
+{id:"6m15",ch:6,t:"m",q:"The amount of time an activity may be delayed from its early start without delaying the planned project finish date is:",o:["Total slack","Free slack","A project buffer","Duration"],a:0,x:"الـ total slack ما يأخّر نهاية المشروع.",s:28},
+{id:"6m16",ch:6,t:"m",q:"The forward pass determines the:",o:["Early start and early finish dates","Late start and late finish dates","Critical chain","Project buffer"],a:0,x:"الـ forward pass يطلع المبكرة، والـ backward pass يطلع المتأخرة.",s:28},
+{id:"6m17",ch:6,t:"m",q:"Activity F has a total slack of 7 days. What does this mean?",o:["F can be delayed 7 days from its early start without delaying the planned project finish date","F must finish 7 days before the project ends","F is on the critical path","F takes 7 days to complete"],a:0,x:"الـ total slack كم يتأخر النشاط عن بدايته المبكرة بدون ما يأخّر نهاية المشروع.",s:28},
+{id:"6m18",ch:6,t:"m",q:"Obtaining the greatest amount of schedule compression for the least incremental cost is called:",o:["Crashing","Fast tracking","Critical chain scheduling","Rolling wave planning"],a:0,x:"الـ crashing أكبر تقصير بأقل تكلفة إضافية.",s:31},
+{id:"6m19",ch:6,t:"m",q:"Doing activities in parallel or overlapping them to shorten the schedule is called:",o:["Fast tracking","Crashing","Decomposition","Benchmarking"],a:0,x:"الـ fast tracking يعني توازي وتداخل.",s:31},
+{id:"6m20",ch:6,t:"m",q:"Critical chain scheduling uses the Theory of Constraints (TOC), a management philosophy developed by:",o:["Eliyahu M. Goldratt","Robert Kaplan","Shawn Anchor","David Norton"],a:0,x:"نظرية القيود TOC لـ Eliyahu M. Goldratt، وتحاول تقلل تعدد المهام.",s:33},
+{id:"6m21",ch:6,t:"m",q:"'Work expands to fill the time allowed' is:",o:["Parkinson's Law","Murphy's Law","The 20-second rule","The Theory of Constraints"],a:0,x:"باركنسون: الشغل يتمدد ويعبّي الوقت. مورفي: اللي ممكن يخرب بيخرب.",s:35},
+{id:"6m22",ch:6,t:"m",q:"Additional time added before tasks on the critical path is called a:",o:["Feeding buffer","Project buffer","Free slack","Milestone"],a:0,x:"الـ feeding buffer قبل مهام المسار الحرج.",s:35},
+{id:"6m23",ch:6,t:"m",q:"Additional time added before the project's due date is called a:",o:["Project buffer","Feeding buffer","Total slack","Lag"],a:0,x:"الـ project buffer قبل تاريخ تسليم المشروع.",s:35},
+{id:"6m24",ch:6,t:"m",q:"PERT is used to estimate project duration when:",o:["There is a high degree of uncertainty about the individual activity duration estimates","Resources are unlimited","The project uses an agile approach","There is only one critical path"],a:0,x:"الـ PERT للمشاريع اللي فيها عدم تأكد عالي في تقدير المدد.",s:38},
+{id:"6m25",ch:6,t:"m",q:"Three-point estimates (optimistic, most likely, and pessimistic) are needed for:",o:["PERT and Monte Carlo simulations","Gantt charts only","Crashing","The WBS dictionary"],a:0,x:"التقدير الثلاثي نحتاجه في PERT و Monte Carlo.",s:16},
+{id:"6m26",ch:6,t:"m",q:"In a Gantt chart, a black diamond represents a:",o:["Milestone","Summary task","Task duration","Dependency"],a:0,x:"المعين الأسود معلم، والبار الأسود الغامق summary task.",s:19},
+{id:"6m27",ch:6,t:"m",q:"In a Gantt chart, thick black bars represent:",o:["Summary tasks","Milestones","Dependencies between tasks","Durations of tasks"],a:0,x:"البار الأسود الغامق summary task، والبار الرمادي الفاتح مدة المهمة.",s:19},
+{id:"6m28",ch:6,t:"m",q:"In the SMART criteria for milestones, the 'A' stands for:",o:["Assignable","Achievable","Accurate","Approved"],a:0,x:"SMART هي Specific و Measurable و Assignable و Realistic و Time-framed.",s:22},
+{id:"6m29",ch:6,t:"m",q:"Three tasks take 10 days each. Without multitasking, Task 1 is completed after 10 days. With multitasking, Task 1 is completed after:",o:["20 days","10 days","5 days","30 days"],a:0,x:"مع تعدد المهام تخلص الأولى بعد 20 يوم والثانية 25 والثالثة 30، عشان كذا الـ critical chain يحاول يقلل تعدد المهام.",s:34},
+{id:"6m30",ch:6,t:"m",q:"According to the slides, how is schedule management different in agile projects?",o:["Agile projects may not even need to estimate activity durations, and overall completion time is not important","Agile projects must estimate every activity duration","Agile projects rely heavily on the critical path method","Agile projects treat the estimated completion date as the most crucial part of success"],a:0,x:"في Agile ممكن ما تقدّر المدد أبداً، عكس مشاريع CPM.",s:45},
+{id:"6m31",ch:6,t:"m",q:"Which of the following is NOT a goal of schedule control?",o:["Eliminating all schedule changes","Knowing the status of the schedule","Influencing the factors that cause schedule changes","Managing changes when they occur"],a:0,x:"الأهداف: تعرف الحالة، وتأثّر على الأسباب، وتعرف إنه تغيّر، وتدير التغيير.",s:40},
+{id:"6m32",ch:6,t:"m",q:"Which Olympic Games was originally budgeted at $12 billion but reached final costs of over $51 billion?",o:["Sochi 2014 Winter Games","Athens 2004 Summer Games","Salt Lake City 2002 Winter Games"],a:0,x:"Sochi أغلى ألعاب في التاريخ، و Athens تكلفتها أكثر من ضعف الميزانية.",s:3},
+{id:"6m33",ch:6,t:"m",q:"Duration includes:",o:["The actual amount of time worked on an activity plus elapsed time","Only the number of work hours","Only the cost of the activity","The number of resources assigned"],a:0,x:"المدة = وقت الشغل الفعلي + الوقت المنقضي.",s:16},
+{id:"6m34",ch:6,t:"m",q:"Poor time management was one of the reasons behind the failure of which FBI system?",o:["Trilogy","Sentinel","Phoenix","Primavera"],a:0,x:"Trilogy فشل، وجا Sentinel بداله في 2007.",s:9},
+{id:"6m35",ch:6,t:"m",q:"When calculating early and late dates, ES, EF, LS and LF stand for:",o:["Early start, early finish, late start, late finish","Estimated start, estimated finish, last start, last finish","Early slack, early float, late slack, late float","Effort start, effort finish, lag start, lag finish"],a:0,x:"ES = early start و EF = early finish و LS = late start و LF = late finish.",s:29},
+{id:"6t01",ch:6,t:"t",q:"Effort normally equals duration.",a:false,x:"الجهد هو أيام أو ساعات العمل، وعادةً ما يساوي المدة.",s:16},
+{id:"6t02",ch:6,t:"t",q:"There can be more than one critical path if the lengths of two or more paths are the same.",a:true,x:"صح، ممكن يكون فيه أكثر من مسار حرج.",s:27},
+{id:"6t03",ch:6,t:"t",q:"The critical path can change as the project progresses.",a:true,x:"صح، عشان كذا المدير لازم يتابع أنشطة المسار الحرج.",s:27},
+{id:"6t04",ch:6,t:"t",q:"The critical path includes all critical activities of a project.",a:false,x:"اسمه حرج، بس هو يحسب الوقت بس وما يعني إن فيه كل الأنشطة المهمة.",s:27},
+{id:"6t05",ch:6,t:"t",q:"Network diagrams are the preferred technique for showing activity sequencing.",a:true,x:"صح، وله شكلين رئيسيين: arrow و precedence.",s:11},
+{id:"6t06",ch:6,t:"t",q:"If one or more activities on the critical path take longer than planned, the whole project schedule will slip unless the project manager takes corrective action.",a:true,x:"صح، تأخر نشاط حرج يأخّر المشروع كله.",s:25},
+{id:"6t07",ch:6,t:"t",q:"The backward pass determines the early start and finish dates.",a:false,x:"الـ backward pass يطلع المتأخرة، والـ forward pass يطلع المبكرة.",s:28},
+{id:"6t08",ch:6,t:"t",q:"Critical chain scheduling considers limited resources and includes buffers to protect the project completion date.",a:true,x:"صح، هذا تعريف السلسلة الحرجة.",s:33},
+{id:"6t09",ch:6,t:"t",q:"Parkinson's Law says that if something can go wrong, it will.",a:false,x:"هذا قانون مورفي. أما باركنسون فالشغل يتمدد ويعبّي الوقت.",s:35},
+{id:"6t10",ch:6,t:"t",q:"Most IT projects finish before their time estimates.",a:false,x:"أغلب مشاريع IT تتجاوز الوقت المقدّر.",s:46},
+{id:"6t11",ch:6,t:"t",q:"The Agile Manifesto values following a plan over responding to change.",a:false,x:"العكس: Responding to change over following a plan.",s:39},
+{id:"6t12",ch:6,t:"t",q:"Dependencies must be entered in project management software to have dates adjust automatically and to determine the critical path.",a:true,x:"صح، لازم تدخل الـ dependencies عشان التواريخ تتعدل تلقائياً ويطلع المسار الحرج.",s:44},
+{id:"6t13",ch:6,t:"t",q:"Mandatory dependencies are defined by the project team and are sometimes referred to as soft logic.",a:false,x:"هذا وصف الـ discretionary. الـ mandatory من طبيعة الشغل وهي hard logic.",s:10},
+{id:"6t14",ch:6,t:"t",q:"The critical path is the path with the most amount of slack.",a:false,x:"العكس: المسار الحرج أطول مسار وأقلها slack.",s:25},
+{id:"6t15",ch:6,t:"t",q:"Project managers should alert top management well in advance if there are schedule problems.",a:true,x:"صح، وتراجع التاريخ المكتوب في الميثاق وتسوي جدول مفصّل مع الفريق.",s:41},
+{id:"6t16",ch:6,t:"t",q:"Growing grass for Disney's Animal Kingdom is given as an example of an activity that can be on the critical path.",a:true,x:"صح، لأن المسار الحرج يحسب الوقت بس.",s:27},
+{id:"6t17",ch:6,t:"t",q:"A milestone is a significant event that normally has a long duration.",a:false,x:"المعلم عادةً ما له مدة.",s:8},
+{id:"6t18",ch:6,t:"t",q:"Project time management is often cited as the main source of conflict on projects.",a:true,x:"صح، وأغلب مشاريع IT تتجاوز الوقت المقدّر.",s:46}
+];
+
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const CH={4:"شابتر 4 · التكامل",5:"شابتر 5 · النطاق",6:"شابتر 6 · الجدول"};
+const L="ABCD";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ar=s=>String(s).replace(/(الـ|لـ) (?=[A-Za-z])/g,"$1\u00a0").split(/([A-Za-z0-9$][A-Za-z0-9 $%.,'’&\-−×\/=+:]*[A-Za-z0-9%]|[A-Za-z0-9])/).map((p,i)=>i%2?'<bdi dir="ltr"'+(p.length<=24?' class="nw"':'')+'>'+esc(p)+'</bdi>':esc(p)).join("");
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const wrong=new Set((store.get("pmq.wrong",[])||[]).filter(id=>byId[id]));
+const ansText=(q,a)=>a===undefined?"—":q.t==="m"?q.o[a]:(a?"True":"False");
+let S=null;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pool(f){let p=Q;if(f.ch==="w")p=p.filter(q=>wrong.has(q.id));else if(f.ch!=="all")p=p.filter(q=>q.ch===+f.ch);if(f.t!=="all")p=p.filter(q=>q.t===f.t);return p}
+function newRound(f,ids){
+  let list=ids?shuffle(ids.map(id=>byId[id])):shuffle(pool(f));
+  if(!ids&&f.n!=="all")list=list.slice(0,+f.n);
+  S={f,ids:list.map(q=>q.id),ord:{},i:0,ans:{},done:false};
+  list.forEach(q=>{if(q.t==="m")S.ord[q.id]=shuffle(q.o.map((_,k)=>k))});
+  store.set("pmq.f",f);
+  render(true);
+}
+const isRight=id=>S.ans[id]===byId[id].a;
+
+function qHTML(q){
+  const n=S.ids.length,a=S.ans[q.id],done=a!==undefined;
+  const c=S.ids.filter(id=>S.ans[id]!==undefined&&isRight(id)).length;
+  const w=S.ids.filter(id=>S.ans[id]!==undefined&&!isRight(id)).length;
+  const cls=v=>done?(v===q.a?"ok":v===a?"bad":"dim"):"";
+  const opts=q.t==="m"
+    ?'<div class="opts">'+S.ord[q.id].map((k,p)=>`<button class="opt ${cls(k)}" data-c="${k}" dir="ltr" ${done?"disabled":""}><span class="k">${L[p]}</span><span>${esc(q.o[k])}</span></button>`).join("")+"</div>"
+    :'<div class="opts tf">'+[true,false].map(v=>`<button class="opt ${cls(v)}" data-c="${v?"t":"f"}" ${done?"disabled":""}><span dir="ltr">${v?"True":"False"}</span><small>${v?"صح":"خطأ"}</small></button>`).join("")+"</div>";
+  const ok=done&&a===q.a;
+  const fb=done?`<div class="fb ${ok?"ok":"bad"}"><h3>${ok?"إجابتك صح":"إجابتك غلط"}</h3>${ok?"":`<p>الإجابة الصحيحة: <bdi dir="ltr" class="ans">${esc(ansText(q,q.a))}</bdi></p>`}<p>${ar(q.x)}</p></div><button class="next" id="next">${S.i<n-1?"السؤال التالي":"شوف النتيجة"}</button>`:"";
+  return `<div class="meta"><span>سؤال ${S.i+1} من ${n}</span><span>صح ${c} · غلط ${w}</span></div><div class="bar"><i style="width:${(S.i+(done?1:0))/n*100}%"></i></div><div class="tags"><span class="tag">${CH[q.ch]}</span><span class="tag">${q.t==="m"?"خيارات متعددة":"صح أو خطأ"}</span></div><p class="q" dir="ltr">${esc(q.q)}</p>${opts}${fb}${done?"":`<p class="hint">جاوب بالأرقام ${q.t==="m"?"1 إلى "+S.ord[q.id].length:"1 و 2"}، والتالي بـ Enter</p>`}`;
+}
+function resHTML(){
+  const n=S.ids.length,miss=S.ids.filter(id=>!isRight(id)),c=n-miss.length,pct=Math.round(c/n*100);
+  const msg=pct>=90?"ممتاز، أنت جاهز للاختبار.":pct>=70?"زين، راجع أخطاءك تحت وأعدها.":"راجع أخطاءك تحت وأعد الجولة.";
+  return `<div class="meta"><span>انتهت الجولة</span><span>${n} سؤال</span></div><div class="score"><span class="slab" dir="ltr">${c}/${n}</span><span class="pct" dir="ltr">${pct}%</span></div><p class="msg">${msg}</p>`
+    +(miss.length?`<h3 class="mh">أخطاءك في هالجولة: ${miss.length}</h3><ol class="miss">${miss.map(id=>{const q=byId[id];return `<li><p class="qq" dir="ltr">${esc(q.q)}</p><p class="yours">إجابتك: <bdi dir="ltr">${esc(ansText(q,S.ans[id]))}</bdi></p><p class="right">الصحيحة: <bdi dir="ltr">${esc(ansText(q,q.a))}</bdi></p><p class="why">${ar(q.x)}</p></li>`}).join("")}</ol>`:"")
+    +`<div class="btns">${miss.length?'<button class="next" data-act="retry">أعد الأسئلة الغلط</button>':""}<button class="ghost" data-act="new">جولة جديدة</button></div>`;
+}
+function emptyHTML(){
+  return S.f.ch==="w"
+    ?'<p class="big">ما عندك أخطاء محفوظة.</p><p class="msg">أي سؤال تغلط فيه ينحفظ هنا عشان تراجعه بعدين، ويطلع منها لما تجاوبه صح.</p><button class="ghost" data-act="all">ارجع لكل الأسئلة</button>'
+    :'<p class="big">ما فيه أسئلة بهالاختيار.</p><button class="ghost" data-act="all">ارجع لكل الأسئلة</button>';
+}
+function render(top){
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(S.f[b.dataset.k]===b.dataset.v)));
+  $("#wc").textContent=wrong.size;
+  const card=$("#card");
+  card.innerHTML=!S.ids.length?emptyHTML():S.done?resHTML():qHTML(byId[S.ids[S.i]]);
+  if(top&&card.getBoundingClientRect().top<0)card.scrollIntoView({block:"start",behavior:"smooth"});
+}
+function answer(c){
+  const q=byId[S.ids[S.i]];
+  if(!q||S.done||S.ans[q.id]!==undefined)return;
+  S.ans[q.id]=c;
+  if(c===q.a)wrong.delete(q.id);else wrong.add(q.id);
+  store.set("pmq.wrong",[...wrong]);
+  render(false);
+  $("#next")?.focus({preventScroll:true});
+}
+function next(){if(S.i<S.ids.length-1)S.i++;else S.done=true;render(true)}
+
+$("header").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)newRound({...S.f,[b.dataset.k]:b.dataset.v})});
+$("#card").addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o&&!o.disabled){const v=o.dataset.c;answer(v==="t"?true:v==="f"?false:+v);return}
+  if(e.target.closest("#next")){next();return}
+  const act=e.target.closest("[data-act]")?.dataset.act;
+  if(act==="retry")newRound(S.f,S.ids.filter(id=>!isRight(id)));
+  if(act==="new")newRound(S.f);
+  if(act==="all")newRound({...S.f,ch:"all",t:"all"});
+});
+addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||!S||S.done||!S.ids.length)return;
+  const q=byId[S.ids[S.i]],k=e.key.toLowerCase(),done=S.ans[q.id]!==undefined;
+  if(!done){
+    if(q.t==="m"){let p="1234".indexOf(k);if(p<0)p="abcd".indexOf(k);if(k.length===1&&p>=0&&p<S.ord[q.id].length){e.preventDefault();answer(S.ord[q.id][p])}}
+    else{if(k==="1"||k==="t"){e.preventDefault();answer(true)}if(k==="2"||k==="f"){e.preventDefault();answer(false)}}
+  }else if((k==="enter"||k===" ")&&!e.target.closest("button")){e.preventDefault();next()}
+});
+
+$("#total").textContent=Q.length;
+$("#bank-list").innerHTML=Q.map(q=>`<li><span class="tag">${CH[q.ch]}</span><p dir="ltr">${esc(q.q)}</p><p class="ba" dir="ltr">${esc(ansText(q,q.a))}</p></li>`).join("");
+addEventListener("claude:export",e=>e.detail.setRows("#bank-list",Q.map(q=>({"الشابتر":CH[q.ch],"النوع":q.t==="m"?"خيارات متعددة":"صح أو خطأ","السؤال":q.q,"الخيارات":q.t==="m"?q.o.join(" | "):"True | False","الإجابة":ansText(q,q.a),"الشرح":q.x}))));
+
+function start(d){
+  const ok=d&&d.f&&Array.isArray(d.ids)&&d.ids.every(id=>byId[id])&&d.ans&&d.ord;
+  if(ok){S=d;render(false)}else newRound(store.get("pmq.f",{ch:"all",t:"all",n:"20"}));
+  window.claude?.hot?.snapshot?.(()=>S);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
