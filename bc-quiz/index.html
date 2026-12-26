@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار اتصالات أعمال</title>
+<meta name="description" content="اختبار تجريبي لمادة اتصالات أعمال BUBA 213: 84 سؤال خيارات متعددة وصح وخطأ، شابتر 10 و16 و18 و19، مع التصحيح والشرح.">
+<meta property="og:title" content="اختبار اتصالات أعمال · BUBA 213">
+<meta property="og:description" content="84 سؤال خيارات متعددة وصح وخطأ، شابتر 10 و16 و18 و19، مع التصحيح والشرح.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2f4b5c">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eceef0);--mut:light-dark(#5d6873,#9da7b0);--line:light-dark(#e2e5e8,#283037);--soft:light-dark(#f3f5f6,#171c21);--acc:light-dark(#2f4b5c,#9cc0d4);--yel:#ffd84a;--ok:light-dark(#1d7550,#63c79d);--okb:light-dark(#e8f4ed,#11271d);--bad:light-dark(#b03c2c,#f2907f);--badb:light-dark(#fbece9,#2b1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","SF Arabic","Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+p{margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,4vw)}
+[dir=ltr]{text-align:left}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{border-bottom:1px solid var(--line);padding-block:22px 14px}
+h1{font-size:clamp(32px,7vw,44px);line-height:1.05;margin:0;font-weight:700}
+.sub{color:var(--mut);margin:6px 0 12px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.row>b{font-size:13px;color:var(--mut);font-weight:600;width:44px}
+.chip{min-height:44px;padding:6px 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14.5px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+
+main{padding-block:18px 26px}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,28px);background:var(--bg)}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.bar{height:6px;background:var(--soft);border-radius:9px;margin:12px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tag{background:var(--soft);border-radius:999px;padding:2px 11px;font-size:13px;color:var(--mut)}
+.resume{display:inline-block;margin-bottom:10px;font-size:13.5px;color:var(--ok);font-weight:600}
+.q{font-size:clamp(19px,4.8vw,23px);line-height:1.42;font-weight:700;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:54px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font-size:16px;line-height:1.45;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.k{flex:none;width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok .k{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--badb)}.opt.bad .k{background:var(--bad);color:var(--bg)}
+.opt.dim{opacity:.5}
+.tf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tf .opt{flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:88px;font-size:20px;font-weight:700}
+.tf .opt small{font-weight:500;font-size:14px;color:var(--mut)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:15.5px;display:grid;gap:6px}
+.fb h3{margin:0;font-size:17px}
+.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb .ans{font-weight:700}
+.src{margin-top:4px;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.src>span{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.src p{font-size:14.5px;line-height:1.5}
+.calc{font-weight:700;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+sup,sub{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:2px 3px;font-size:.93em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px 1px}
+.fr>span:last-child{padding:1px 4px 0}
+.sg{display:inline-block;max-width:100%}
+.ta{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;line-height:1.5;resize:vertical;min-height:120px}
+.ta:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.ta[readonly]{background:var(--soft);min-height:0;border-color:transparent}
+.model{margin-top:12px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--acc)}
+.model>span{font-size:13px;font-weight:600;color:var(--acc)}
+.model ol{margin:4px 0 6px;padding-left:20px;display:grid;gap:4px;font-weight:600}
+.model p{color:var(--mut);font-size:14.5px}
+.ask{font-weight:700;margin:16px 0 10px}
+.next{margin-top:16px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:var(--bg);font-weight:700;font-size:17px;cursor:pointer}
+.ghost{margin-top:16px;width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:16px;cursor:pointer}
+.hint{display:none;color:var(--mut);font-size:13px;margin-top:12px;text-align:center}
+@media (hover:hover){.hint{display:block}}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 8px}
+.slab{background:var(--yel);color:#101418;font-weight:800;font-size:clamp(40px,11vw,58px);line-height:1;padding:10px 18px;border-radius:12px}
+.pct{font-size:26px;font-weight:700}
+.msg{color:var(--mut)}
+.mh{font-size:17px;margin:20px 0 10px}
+.miss{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.miss li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:15px}
+.miss .qq{font-weight:600}
+.yours{color:var(--bad)}.right{color:var(--ok);font-weight:600}
+.why{color:var(--mut);font-size:14px}
+.pw{white-space:pre-wrap;overflow-wrap:anywhere}
+.pts{margin:0;padding-left:20px}
+.nw{white-space:nowrap}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 10px}
+.big{font-size:20px;font-weight:700;margin:6px 0}
+
+.bank{padding-bottom:44px}
+.bank summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.bank ol{margin:8px 0 0;padding-inline-start:22px;display:grid;gap:12px}
+.bank li{font-size:15px}
+.bank .ba{color:var(--ok);font-weight:600}
+.note{color:var(--mut);font-size:13px;margin-top:6px}
+.note.warn{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>اختبر نفسك</h1>
+    <p class="sub">اتصالات أعمال · شابتر 10 و16 و18 و19 · <span id="total">84</span> سؤال منها 44 من الملفات بالحرف</p>
+    <div class="row">
+      <b>الشابتر</b>
+      <button class="chip" data-k="ch" data-v="all">الكل</button>
+      <button class="chip" data-k="ch" data-v="10">10 الرسائل</button>
+      <button class="chip" data-k="ch" data-v="16">16 العروض</button>
+      <button class="chip" data-k="ch" data-v="18">18 السيرة الذاتية</button>
+      <button class="chip" data-k="ch" data-v="19">19 المقابلة</button>
+      <button class="chip" data-k="ch" data-v="w">أخطائي <span id="wc">0</span></button>
+    </div>
+    <div class="row">
+      <b>النوع</b>
+      <button class="chip" data-k="t" data-v="all">الكل</button>
+      <button class="chip" data-k="t" data-v="m">خيارات متعددة</button>
+      <button class="chip" data-k="t" data-v="t">صح وخطأ</button>
+      <button class="chip" data-k="t" data-v="e">مقالي قصير</button>
+      <button class="chip" data-k="t" data-v="c">أسئلة الملفات بس</button>
+    </div>
+    <div class="row">
+      <b>العدد</b>
+      <button class="chip" data-k="n" data-v="10">10</button>
+      <button class="chip" data-k="n" data-v="20">20</button>
+      <button class="chip" data-k="n" data-v="all">كل الأسئلة</button>
+
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card" id="card" aria-live="polite"><p class="msg">جاري تحميل الأسئلة…</p></div>
+</main>
+
+<section class="wrap bank">
+  <p class="note" id="save-note">مكانك وإجاباتك وأخطاءك تنحفظ تلقائياً في جهازك. لو قفلت الصفحة بالغلط، افتح نفس الرابط وتكمل من نفس السؤال.</p>
+  <details>
+    <summary>كل الأسئلة مع إجاباتها</summary>
+    <ol id="bank-list"></ol>
+  </details>
+</section>
+
+<script>
+{
+const CFG={"key":"bcq","ch":{"10":"شابتر 10 · الرسائل","16":"شابتر 16 · العروض","18":"شابتر 18 · السيرة الذاتية","19":"شابتر 19 · المقابلة"},"exam":null,"src":"من الملف","ftag":"من الملف بالحرف"};
+const Q=[{"id":"10t01","ch":10,"t":"t","q":"A routine request should clearly state what is needed.","a":true,"x":"اللي يقرأ لازم يعرف وش تبي بالضبط.","s":"","f":1},{"id":"10t02","ch":10,"t":"t","q":"The body of a routine request provides supporting details.","a":true,"x":"الـ body هو الوسط، وفيه التفاصيل اللي تدعم طلبك.","s":"","f":1},{"id":"10t03","ch":10,"t":"t","q":"A recommendation request should never explain its purpose.","a":false,"x":"العكس: لازم توضح ليش تحتاج التوصية.","s":"","f":1},{"id":"10t04","ch":10,"t":"t","q":"Positive messages usually begin with the good news.","a":true,"x":"الخبر الحلو أول شي، وبعده التفاصيل.","s":"","f":1},{"id":"10t05","ch":10,"t":"t","q":"It is acceptable to use an angry tone when making a customer complaint.","a":false,"x":"الشكوى تنكتب بهدوء واحترام، مو بعصبية.","s":"","f":1},{"id":"10m01","ch":10,"t":"m","q":"Which part of a routine request states the main request?","a":0,"x":"الطلب الرئيسي في البداية، والتفاصيل في الـ body.","s":"","o":["Opening","Signature","Attachment","Subject code"],"f":1},{"id":"10m02","ch":10,"t":"m","q":"What should you include when requesting action?","a":0,"x":"قل له متى تحتاجه. deadline يعني آخر موعد.","s":"","o":["A clear deadline when needed","A joke","An unrelated story","An insult"],"f":1},{"id":"10m03","ch":10,"t":"m","q":"Before listing someone as a reference, you should:","a":0,"x":"reference يعني شخص يشهد لك. استأذنه قبل ما تحط اسمه.","s":"","o":["Ask their permission","Pay them","Ignore them","Post their phone number"],"f":1},{"id":"10m04","ch":10,"t":"m","q":"What is a good way to close a positive message?","a":0,"x":"close يعني تختم. اختم بشكر مؤدب.","s":"","o":["With a polite thank-you","With a threat","With an unrelated question","With a complaint"],"f":1},{"id":"10m05","ch":10,"t":"m","q":"When making a claim, you should:","a":0,"x":"claim يعني مطالبة أو شكوى. اشرح المشكلة بهدوء واطلب حل.","s":"","o":["Explain the problem calmly","Hide all details","Blame the reader","Avoid asking for a solution"],"f":1},{"id":"10t06","ch":10,"t":"t","q":"The opening of a routine request states the main request.","a":true,"x":"الطلب الرئيسي في البداية.","s":"Which part of a routine request states the main request? Opening"},{"id":"10t07","ch":10,"t":"t","q":"When requesting action, you should include a clear deadline when needed.","a":true,"x":"حدد له متى تحتاجه.","s":"What should you include when requesting action? A clear deadline when needed"},{"id":"10t08","ch":10,"t":"t","q":"You can list someone as a reference without asking their permission.","a":false,"x":"لازم تستأذنه أول.","s":"Before listing someone as a reference, you should: Ask their permission"},{"id":"10t09","ch":10,"t":"t","q":"A good way to close a positive message is with a complaint.","a":false,"x":"الختام يكون بشكر مؤدب.","s":"What is a good way to close a positive message? With a polite thank-you"},{"id":"10t10","ch":10,"t":"t","q":"When making a claim, you should blame the reader.","a":false,"x":"لا تلوم اللي يقرأ، اشرح المشكلة بهدوء.","s":"When making a claim, you should: Explain the problem calmly"},{"id":"10m06","ch":10,"t":"m","q":"What does the body of a routine request provide?","a":0,"x":"الـ body للتفاصيل، والـ opening للطلب الرئيسي.","s":"The body of a routine request provides supporting details. (True)","o":["Supporting details","The main request","A signature","A subject code"]},{"id":"10m07","ch":10,"t":"m","q":"Positive messages usually begin with:","a":0,"x":"الخبر الحلو أول شي.","s":"Positive messages usually begin with the good news. (True)","o":["The good news","The supporting details","A complaint","An unrelated story"]},{"id":"10m08","ch":10,"t":"m","q":"A routine request should clearly state:","a":0,"x":"وضّح وش تبي بالضبط.","s":"A routine request should clearly state what is needed. (True)","o":["What is needed","Who to blame","An unrelated story","A joke"]},{"id":"10m09","ch":10,"t":"m","q":"A recommendation request should:","a":0,"x":"لازم توضح ليش تحتاج التوصية.","s":"A recommendation request should never explain its purpose. (False)","o":["Explain its purpose","Hide its purpose","Use an angry tone","Hide all details"]},{"id":"10m10","ch":10,"t":"m","q":"Which tone should you use when making a customer complaint?","a":0,"x":"الشكوى تنكتب بهدوء.","s":"It is acceptable to use an angry tone when making a customer complaint. (False)","o":["A calm tone","An angry tone","An insulting tone","A threatening tone"]},{"id":"10e01","ch":10,"t":"e","q":"List the three main parts of a routine business request.","a":true,"x":"البداية: وش تبي؛ الوسط: التفاصيل؛ الختام: وش المطلوب ومتى.","s":"","o":["Opening: state the main request clearly.","Body: provide supporting details.","Close: ask for action politely, with a clear deadline when needed."],"f":1},{"id":"16t01","ch":16,"t":"t","q":"Knowing your audience helps you plan a presentation.","a":true,"x":"إذا عرفت مين بيسمعك، عرفت كيف تجهز.","s":"","f":1},{"id":"16t02","ch":16,"t":"t","q":"A presentation should have a clear main idea.","a":true,"x":"فكرة رئيسية واضحة يطلع فيها الجمهور.","s":"","f":1},{"id":"16t03","ch":16,"t":"t","q":"Practicing a presentation is unnecessary.","a":false,"x":"unnecessary يعني مو ضروري، والتدريب ضروري.","s":"","f":1},{"id":"16t04","ch":16,"t":"t","q":"Checking equipment before presenting is useful.","a":true,"x":"تأكد من الأجهزة قبل ما تبدأ.","s":"","f":1},{"id":"16t05","ch":16,"t":"t","q":"A presentation should always end without a conclusion.","a":false,"x":"لازم خاتمة، يعني with a conclusion.","s":"","f":1},{"id":"16m01","ch":16,"t":"m","q":"What should you consider first when planning a presentation?","a":0,"x":"مين الجمهور ووش الهدف. وكلمة only في الخيارات الثانية علامة إنها غلط.","s":"","o":["Audience and purpose","Slide color only","Lunch menu","Room temperature only"],"f":1},{"id":"16m02","ch":16,"t":"m","q":"Which part of a presentation introduces the topic?","a":0,"x":"introduces يعني يعرّف بالموضوع، وهذا شغل البداية.","s":"","o":["Opening","Appendix","References","Handout"],"f":1},{"id":"16m03","ch":16,"t":"m","q":"Which seating arrangement supports small-group teamwork?","a":0,"x":"مثل الكافيه: كل مجموعة على طاولة. والباقي كلها صفوف.","s":"","o":["Café seating","Theater","Classroom","Single row"],"f":1},{"id":"16m04","ch":16,"t":"m","q":"What should a presenter do before speaking?","a":0,"x":"جرّب المايك والشاشة قبل. rehearsal يعني بروفة.","s":"","o":["Test equipment","Ignore the room","Skip rehearsal","Avoid checking slides"],"f":1},{"id":"16m05","ch":16,"t":"m","q":"What is a presentation backchannel?","a":0,"x":"كلام الجمهور مع بعض وقت العرض، مثل اللي يكتبونه في السوشال ميديا.","s":"","o":["Audience communication during a presentation","The final slide","A microphone cable","The presenter’s notes"],"f":1},{"id":"16t06","ch":16,"t":"t","q":"The first thing to consider when planning a presentation is the slide color.","a":false,"x":"أول شي الجمهور والهدف.","s":"What should you consider first when planning a presentation? Audience and purpose"},{"id":"16t07","ch":16,"t":"t","q":"The opening of a presentation introduces the topic.","a":true,"x":"البداية تعرّف بالموضوع.","s":"Which part of a presentation introduces the topic? Opening"},{"id":"16t08","ch":16,"t":"t","q":"Theater seating is the best arrangement for small-group teamwork.","a":false,"x":"الصح Café seating.","s":"Which seating arrangement supports small-group teamwork? Café seating"},{"id":"16t09","ch":16,"t":"t","q":"A presenter should test equipment before speaking.","a":true,"x":"جرّب الأجهزة قبل ما تتكلم.","s":"What should a presenter do before speaking? Test equipment"},{"id":"16t10","ch":16,"t":"t","q":"A presentation backchannel is the presenter’s notes.","a":false,"x":"الـ backchannel هو تواصل الجمهور وقت العرض.","s":"What is a presentation backchannel? Audience communication during a presentation"},{"id":"16m06","ch":16,"t":"m","q":"Knowing your audience helps you:","a":0,"x":"تعرف جمهورك، تعرف كيف تجهز.","s":"Knowing your audience helps you plan a presentation. (True)","o":["Plan a presentation","Skip rehearsal","Avoid a conclusion","Choose a lunch menu"]},{"id":"16m07","ch":16,"t":"m","q":"A presentation should have:","a":0,"x":"فكرة رئيسية واضحة.","s":"A presentation should have a clear main idea. (True)","o":["A clear main idea","Many unrelated ideas","No opening","No conclusion"]},{"id":"16m08","ch":16,"t":"m","q":"How should a presentation end?","a":0,"x":"لازم خاتمة.","s":"A presentation should always end without a conclusion. (False)","o":["With a conclusion","Without a conclusion","With the appendix only","With an unrelated topic"]},{"id":"16m09","ch":16,"t":"m","q":"Practicing a presentation is:","a":0,"x":"التدريب ضروري.","s":"Practicing a presentation is unnecessary. (False)","o":["Necessary","Unnecessary","Harmful","The same as the opening"]},{"id":"16m10","ch":16,"t":"m","q":"Which of these is useful to check before presenting?","a":0,"x":"تأكد من الأجهزة.","s":"Checking equipment before presenting is useful. (True)","o":["The equipment","The lunch menu","The weather only","The room temperature only"]},{"id":"16e01","ch":16,"t":"e","q":"Name three things you should do to prepare for a successful presentation.","a":true,"x":"اعرف جمهورك وهدفك؛ تدرب على العرض؛ جرّب الأجهزة قبل العرض.","s":"","o":["Know your audience and purpose.","Practice the presentation.","Test the equipment before presenting."],"f":1},{"id":"18t01","ch":18,"t":"t","q":"A résumé should include accurate information.","a":true,"x":"accurate يعني دقيقة وصحيحة.","s":"","f":1},{"id":"18t02","ch":18,"t":"t","q":"You should adapt your résumé to the job you want.","a":true,"x":"adapt يعني عدّلها على حسب الوظيفة.","s":"","f":1},{"id":"18t03","ch":18,"t":"t","q":"Spelling mistakes improve a résumé.","a":false,"x":"الأخطاء الإملائية تضرها، ما تحسّنها.","s":"","f":1},{"id":"18t04","ch":18,"t":"t","q":"Networking can help you find job opportunities.","a":true,"x":"networking يعني تكوين علاقات مهنية.","s":"","f":1},{"id":"18t05","ch":18,"t":"t","q":"A résumé should include false qualifications to impress employers.","a":false,"x":"لا تكذب في مؤهلاتك.","s":"","f":1},{"id":"18m01","ch":18,"t":"m","q":"What is the main purpose of a résumé?","a":0,"x":"توصلك للمقابلة. وانتبه لخيار replace: ما تاخذ مكان المقابلة.","s":"","o":["To help earn an interview","To entertain friends","To replace an interview","To advertise a store"],"f":1},{"id":"18m02","ch":18,"t":"m","q":"Which information belongs in a résumé?","a":0,"x":"معلومات التواصل، مثل جوالك وإيميلك.","s":"","o":["Contact information","Favorite television show","Unrelated jokes","A fake degree"],"f":1},{"id":"18m03","ch":18,"t":"m","q":"What should you do before sending a résumé?","a":0,"x":"proofread يعني راجعها وصحح الأخطاء.","s":"","o":["Proofread it","Add spelling mistakes","Use false job titles","Remove your contact details"],"f":1},{"id":"18m04","ch":18,"t":"m","q":"Which is a useful job-search activity?","a":0,"x":"كوّن علاقات مهنية. والباقي كلها أفعال سلبية.","s":"","o":["Building a professional network","Ignoring employers","Avoiding career events","Refusing to research companies"],"f":1},{"id":"18m05","ch":18,"t":"m","q":"How should you describe your experience?","a":0,"x":"بوضوح وصدق. invented يعني مخترعة.","s":"","o":["Clearly and honestly","With invented achievements","With confusing language","Without relevant details"],"f":1},{"id":"18t06","ch":18,"t":"t","q":"The main purpose of a résumé is to replace an interview.","a":false,"x":"هدفها تجيب لك مقابلة.","s":"What is the main purpose of a résumé? To help earn an interview"},{"id":"18t07","ch":18,"t":"t","q":"Contact information belongs in a résumé.","a":true,"x":"لازم تحط معلومات التواصل.","s":"Which information belongs in a résumé? Contact information"},{"id":"18t08","ch":18,"t":"t","q":"You should proofread a résumé before sending it.","a":true,"x":"راجعها قبل ما ترسلها.","s":"What should you do before sending a résumé? Proofread it"},{"id":"18t09","ch":18,"t":"t","q":"Avoiding career events is a useful job-search activity.","a":false,"x":"المفيد إنك تكوّن علاقات، مو تتجنب.","s":"Which is a useful job-search activity? Building a professional network"},{"id":"18t10","ch":18,"t":"t","q":"You should describe your experience with invented achievements.","a":false,"x":"اوصف خبرتك بوضوح وصدق.","s":"How should you describe your experience? Clearly and honestly"},{"id":"18m06","ch":18,"t":"m","q":"The information in a résumé should be:","a":0,"x":"accurate يعني دقيقة وصحيحة.","s":"A résumé should include accurate information. (True)","o":["Accurate","False","Unrelated","Confusing"]},{"id":"18m07","ch":18,"t":"m","q":"You should adapt your résumé to:","a":0,"x":"عدّلها على حسب الوظيفة.","s":"You should adapt your résumé to the job you want. (True)","o":["The job you want","Your favorite television show","Your friends","Any store"]},{"id":"18m08","ch":18,"t":"m","q":"What can help you find job opportunities?","a":0,"x":"العلاقات المهنية.","s":"Networking can help you find job opportunities. (True)","o":["Networking","Spelling mistakes","False qualifications","Ignoring employers"]},{"id":"18m09","ch":18,"t":"m","q":"Which of these should NOT be in a résumé?","a":0,"x":"المؤهلات الكاذبة ما تنحط أبداً.","s":"A résumé should include false qualifications to impress employers. (False)","o":["False qualifications","Contact information","Accurate information","Relevant details"]},{"id":"18m10","ch":18,"t":"m","q":"What do spelling mistakes do to a résumé?","a":0,"x":"الأخطاء الإملائية تضرها.","s":"Spelling mistakes improve a résumé. (False)","o":["Make it weaker","Improve it","Impress employers","Help earn an interview"]},{"id":"18e01","ch":18,"t":"e","q":"List three important items to include in a résumé.","a":true,"x":"معلومات التواصل؛ الخبرة، بوضوح وصدق؛ المؤهلات: التعليم والمهارات.","s":"","o":["Contact information.","Experience, described clearly and honestly.","Qualifications (education and skills)."],"f":1},{"id":"19t01","ch":19,"t":"t","q":"A cover letter explains why you are suitable for a job.","a":true,"x":"suitable يعني مناسب.","s":"","f":1},{"id":"19t02","ch":19,"t":"t","q":"Researching a company can help you prepare for an interview.","a":true,"x":"ابحث عن الشركة قبل ما تروح.","s":"","f":1},{"id":"19t03","ch":19,"t":"t","q":"It is best to interrupt the interviewer often.","a":false,"x":"interrupt يعني تقاطع. لا تقاطعه.","s":"","f":1},{"id":"19t04","ch":19,"t":"t","q":"A job interview allows both sides to ask questions.","a":true,"x":"هم يسألونك، وأنت تسألهم.","s":"","f":1},{"id":"19t05","ch":19,"t":"t","q":"You should ignore the employer’s follow-up instructions.","a":false,"x":"ignore يعني تتجاهل. لازم تمشي على تعليماتهم.","s":"","f":1},{"id":"19m01","ch":19,"t":"m","q":"What is the purpose of a cover letter?","a":0,"x":"توضح اهتمامك بالوظيفة ومؤهلاتك.","s":"","o":["To explain your interest and qualifications","To replace all job documents","To complain about the employer","To list unrelated hobbies"],"f":1},{"id":"19m02","ch":19,"t":"m","q":"What does the first A in AIDA stand for?","a":0,"x":"أول شي تشد الانتباه. وانتبه: Action هي الـ A الثانية.","s":"","o":["Attention","Action","Ability","Approval"],"f":1},{"id":"19m03","ch":19,"t":"m","q":"What should you do before a job interview?","a":0,"x":"ابحث عن الشركة قبل المقابلة.","s":"","o":["Research the employer","Avoid preparation","Ignore the job description","Memorize unrelated facts"],"f":1},{"id":"19m04","ch":19,"t":"m","q":"What is a good action at the end of an interview?","a":0,"x":"اشكره قبل ما تطلع.","s":"","o":["Thank the interviewer","Leave without speaking","Demand an immediate offer","Criticize the interviewer"],"f":1},{"id":"19m05","ch":19,"t":"m","q":"What is a suitable follow-up after an interview?","a":0,"x":"follow-up يعني متابعة. أرسل رسالة شكر مؤدبة.","s":"","o":["A polite thank-you message","Repeated angry calls","A public complaint","No response to an offer"],"f":1},{"id":"19t06","ch":19,"t":"t","q":"The purpose of a cover letter is to explain your interest and qualifications.","a":true,"x":"توضح اهتمامك ومؤهلاتك.","s":"What is the purpose of a cover letter? To explain your interest and qualifications"},{"id":"19t07","ch":19,"t":"t","q":"The first A in AIDA stands for Action.","a":false,"x":"الأولى Attention، والـ Action هي الثانية.","s":"What does the first A in AIDA stand for? Attention"},{"id":"19t08","ch":19,"t":"t","q":"You should research the employer before a job interview.","a":true,"x":"ابحث عن الشركة قبل المقابلة.","s":"What should you do before a job interview? Research the employer"},{"id":"19t09","ch":19,"t":"t","q":"A good action at the end of an interview is to demand an immediate offer.","a":false,"x":"الصح تشكر اللي قابلك.","s":"What is a good action at the end of an interview? Thank the interviewer"},{"id":"19t10","ch":19,"t":"t","q":"A polite thank-you message is a suitable follow-up after an interview.","a":true,"x":"رسالة شكر مؤدبة.","s":"What is a suitable follow-up after an interview? A polite thank-you message"},{"id":"19m06","ch":19,"t":"m","q":"A cover letter explains:","a":0,"x":"ليش أنت مناسب للوظيفة.","s":"A cover letter explains why you are suitable for a job. (True)","o":["Why you are suitable for a job","Your complaints about the employer","Your unrelated hobbies","Your angry calls"]},{"id":"19m07","ch":19,"t":"m","q":"Which of these helps you prepare for an interview?","a":0,"x":"ابحث عن الشركة.","s":"Researching a company can help you prepare for an interview. (True)","o":["Researching the company","Ignoring the job description","Memorizing unrelated facts","Avoiding preparation"]},{"id":"19m08","ch":19,"t":"m","q":"What should you avoid during an interview?","a":0,"x":"لا تقاطع اللي يقابلك.","s":"It is best to interrupt the interviewer often. (False)","o":["Interrupting the interviewer often","Asking questions","Thanking the interviewer","Speaking clearly and honestly"]},{"id":"19m09","ch":19,"t":"m","q":"Who can ask questions in a job interview?","a":0,"x":"الطرفين يسألون.","s":"A job interview allows both sides to ask questions. (True)","o":["Both sides","Only the interviewer","Only the applicant","No one"]},{"id":"19m10","ch":19,"t":"m","q":"What should you do with the employer’s follow-up instructions?","a":0,"x":"امش على تعليماتهم.","s":"You should ignore the employer’s follow-up instructions. (False)","o":["Follow them","Ignore them","Criticize them","Complain about them"]},{"id":"19e01","ch":19,"t":"e","q":"Mention three ways to prepare for a job interview.","a":true,"x":"ابحث عن الشركة؛ اقرأ وصف الوظيفة؛ جهّز أسئلة تسألها.","s":"","o":["Research the employer.","Read the job description.","Prepare questions to ask the interviewer."],"f":1}];
+
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const CH=CFG.ch;
+const L="ABCD";
+const K={state:CFG.key+".state",wrong:CFG.key+".wrong",f:CFG.key+".f"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fx=s=>esc(s).replace(/\{([^{}|]+)\|([^{}|]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^([0-9]+|[nN]\b)/g,"<sup>$1</sup>").replace(/_(wacc|pfd|[A-Za-z0-9])/g,"<sub>$1</sub>");
+const ar=s=>String(s).replace(/(الـ|لـ|بـ) (?=[A-Za-z])/g,"$1\u00a0").split(/([A-Za-z0-9\u00C0-\u024F$][A-Za-z0-9\u00C0-\u024F $%.,'’&\-−×\/=+:]*[A-Za-z0-9\u00C0-\u024F%]|[A-Za-z0-9])/).map((p,i)=>i%2?'<bdi dir="ltr"'+(p.length<=24?' class="nw"':'')+'>'+esc(p)+'</bdi>':esc(p)).join("");
+const store={
+  ok:true,
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){this.ok=false;return false}}
+};
+const wrong=new Set((store.get(K.wrong,[])||[]).filter(id=>byId[id]));
+let S=null,pend=null,resumed=false;
+const TYPE={m:"خيارات متعددة",t:"صح أو خطأ",e:"مقالي قصير"};
+const ansText=(q,a)=>a===undefined||a===null?"—":q.t==="m"?q.o[a]:q.t==="e"?(a===q.a?q.o.join(" · "):(S&&S.txt&&S.txt[q.id])||"—"):(a?"True":"False");
+
+function save(){store.set(K.state,S);if(!store.ok){const n=$("#save-note");n.className="note warn";n.textContent="المتصفح هذا ما يسمح بالحفظ (ممكن وضع التصفح الخفي)، فلو قفلت الصفحة بيروح تقدمك. افتح الرابط في متصفح عادي."}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pool(f){let p=Q;if(f.ch==="w")p=p.filter(q=>wrong.has(q.id));else if(f.ch!=="all")p=p.filter(q=>q.ch===+f.ch);if(f.t==="c")p=p.filter(q=>q.f);else if(f.t!=="all")p=p.filter(q=>q.t===f.t);return p}
+function examList(){return CFG.exam.flatMap(p=>shuffle(Q.filter(q=>q.t===p.t&&p.ch.includes(q.ch))).slice(0,p.n))}
+function newRound(f,ids){
+  const exam=!ids&&f.n==="exam"&&CFG.exam;
+  let list=ids?shuffle(ids.map(id=>byId[id])):exam?examList():shuffle(pool(f));
+  if(!ids&&!exam&&f.n!=="all")list=list.slice(0,+f.n||20);
+  S={f,ids:list.map(q=>q.id),ord:{},i:0,ans:{},done:false};
+  list.forEach(q=>{if(q.t==="m")S.ord[q.id]=shuffle(q.o.map((_,k)=>k))});
+  pend=null;resumed=false;
+  store.set(K.f,f);save();
+  render(true);
+}
+const isRight=id=>S.ans[id]===byId[id].a;
+const answered=()=>S.ids.filter(id=>S.ans[id]!==undefined).length;
+
+const seg=s=>fx(s).split(" = ").map((p,i)=>`<span class="sg">${i?"= ":""}${p}</span>`).join(" ");
+const calc=q=>q.c?`<p class="calc" dir="ltr">${seg(q.c)}</p>`:"";
+const src=q=>q.s?`<div class="src"><span>${esc(CFG.src||"من السلايد")}</span><p dir="ltr">${seg(q.s)}</p></div>`:"";
+function eHTML(q,done){ // short essay: write, see the answer, mark yourself
+  const txt=(S.txt&&S.txt[q.id])||"",shown=done||S.shown===q.id;
+  const box=shown&&!txt.trim()?"":`<textarea class="ta" dir="ltr" rows="${shown?Math.min(8,txt.split("\n").length+1):5}" aria-label="جوابك" placeholder="Write your answer here" ${shown?"readonly":""}>${esc(txt)}</textarea>`;
+  if(!shown)return box+'<button class="next" data-act="show">شوف الجواب</button>';
+  return box+`<div class="model"><span>الجواب</span><ol dir="ltr">${q.o.map(x=>`<li>${fx(x)}</li>`).join("")}</ol><p>${ar(q.x)}</p></div>`
+    +(done?"":'<p class="ask">قارن جوابك: جبت النقاط كلها؟</p><div class="opts tf"><button class="opt" data-c="t">جبتها</button><button class="opt" data-c="f">ناقصني شي</button></div>');
+}
+function qHTML(q){
+  const n=S.ids.length,a=S.ans[q.id],done=a!==undefined;
+  const c=S.ids.filter(id=>S.ans[id]!==undefined&&isRight(id)).length;
+  const w=S.ids.filter(id=>S.ans[id]!==undefined&&!isRight(id)).length;
+  const cls=v=>done?(v===q.a?"ok":v===a?"bad":"dim"):"";
+  const opts=q.t==="m"
+    ?'<div class="opts">'+S.ord[q.id].map((k,p)=>`<button class="opt ${cls(k)}" data-c="${k}" dir="ltr" ${done?"disabled":""}><span class="k">${L[p]}</span><span>${fx(q.o[k])}</span></button>`).join("")+"</div>"
+    :q.t==="e"?eHTML(q,done):'<div class="opts tf">'+[true,false].map(v=>`<button class="opt ${cls(v)}" data-c="${v?"t":"f"}" ${done?"disabled":""}><span dir="ltr">${v?"True":"False"}</span><small>${v?"صح":"خطأ"}</small></button>`).join("")+"</div>";
+  const ok=done&&a===q.a;
+  const fb=done?`<div class="fb ${ok?"ok":"bad"}">${q.t==="e"?`<h3>${ok?"ممتاز، حافظها":"راجعها، حفظتها لك في «أخطائي»"}</h3>`:`<h3>${ok?"إجابتك صح":"إجابتك غلط"}</h3>${ok?"":`<p>الإجابة الصحيحة: <bdi dir="ltr" class="ans">${fx(ansText(q,q.a))}</bdi></p>`}<p>${ar(q.x)}</p>${calc(q)}${src(q)}`}</div><button class="next" id="next">${S.i<n-1?"السؤال التالي":"شوف النتيجة"}</button>`:"";
+  return `<div class="meta"><span>سؤال ${S.i+1} من ${n}</span><span>صح ${c} · غلط ${w}</span></div><div class="bar"><i style="width:${(S.i+(done?1:0))/n*100}%"></i></div>${resumed?'<p class="resume">رجّعتك لنفس مكانك ✓</p>':""}<div class="tags">${S.f.n==="exam"?'<span class="tag">مثل الاختبار السابق</span>':""}<span class="tag">${CH[q.ch]}</span><span class="tag">${TYPE[q.t]}</span>${q.f&&CFG.ftag?`<span class="tag">${esc(CFG.ftag)}</span>`:""}</div><p class="q" dir="ltr">${fx(q.q)}</p>${opts}${fb}${done||q.t==="e"?"":`<p class="hint">جاوب بالأرقام ${q.t==="m"?"1 إلى "+S.ord[q.id].length:"1 و 2"}، والتالي بـ Enter</p>`}`;
+}
+function resHTML(){
+  const n=S.ids.length,miss=S.ids.filter(id=>!isRight(id)),c=n-miss.length,pct=Math.round(c/n*100);
+  const msg=pct>=90?"ممتاز، أنت جاهز للاختبار.":pct>=70?"زين، راجع أخطاءك تحت وأعدها.":"راجع أخطاءك تحت وأعد الجولة.";
+  return `<div class="meta"><span>انتهت الجولة</span><span>${n} سؤال</span></div><div class="score"><span class="slab" dir="ltr">${c}/${n}</span><span class="pct" dir="ltr">${pct}%</span></div><p class="msg">${msg}</p>`
+    +(miss.length?`<h3 class="mh">أخطاءك في هالجولة: ${miss.length}</h3><ol class="miss">${miss.map(id=>{const q=byId[id];return `<li><p class="qq" dir="ltr">${fx(q.q)}</p>${q.t==="e"?`<p class="yours">اللي كتبته:</p><p class="yours pw" dir="ltr">${esc(ansText(q,S.ans[id]))}</p><p class="right">الجواب:</p><ol class="right pts" dir="ltr">${q.o.map(x=>`<li>${fx(x)}</li>`).join("")}</ol>`:`<p class="yours">إجابتك: <bdi dir="ltr">${fx(ansText(q,S.ans[id]))}</bdi></p><p class="right">الصحيحة: <bdi dir="ltr">${fx(ansText(q,q.a))}</bdi></p>`}<p class="why">${ar(q.x)}</p>${calc(q)}${src(q)}</li>`}).join("")}</ol>`:"")
+    +`<div class="btns">${miss.length?'<button class="next" data-act="retry">أعد الأسئلة الغلط</button>':""}<button class="ghost" data-act="new">جولة جديدة</button></div>`;
+}
+function emptyHTML(){
+  return S.f.ch==="w"
+    ?'<p class="big">ما عندك أخطاء محفوظة.</p><p class="msg">أي سؤال تغلط فيه ينحفظ هنا عشان تراجعه بعدين، ويطلع منها لما تجاوبه صح.</p><button class="ghost" data-act="all">ارجع لكل الأسئلة</button>'
+    :'<p class="big">ما فيه أسئلة بهالاختيار.</p><button class="ghost" data-act="all">ارجع لكل الأسئلة</button>';
+}
+function pendHTML(){
+  return `<p class="big">تبدأ جولة جديدة؟</p><p class="msg">جاوبت ${answered()} من ${S.ids.length} في الجولة الحالية، ولو بدأت جولة جديدة بتروح.</p><div class="btns"><button class="next" data-act="go">إيه، ابدأ جولة جديدة</button><button class="ghost" data-act="stay">لا، كمّل جولتي</button></div>`;
+}
+function render(top){
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(S.f[b.dataset.k]===b.dataset.v)));
+  $("#wc").textContent=wrong.size;
+  const card=$("#card");
+  card.innerHTML=pend?pendHTML():!S.ids.length?emptyHTML():S.done?resHTML():qHTML(byId[S.ids[S.i]]);
+  if(top&&card.getBoundingClientRect().top<0)card.scrollIntoView({block:"start",behavior:"smooth"});
+}
+function answer(c){
+  const q=byId[S.ids[S.i]];
+  if(!q||pend||S.done||S.ans[q.id]!==undefined)return;
+  S.ans[q.id]=c;resumed=false;
+  if(c===q.a)wrong.delete(q.id);else wrong.add(q.id);
+  store.set(K.wrong,[...wrong]);save();
+  render(false);
+  $("#next")?.focus({preventScroll:true});
+}
+function next(){resumed=false;if(S.i<S.ids.length-1)S.i++;else S.done=true;save();render(true)}
+
+document.querySelector("header").addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  const f={...S.f,[b.dataset.k]:b.dataset.v};
+  if(f.n==="exam"){if(b.dataset.k==="n"){f.ch="all";f.t="all"}else f.n="20"}
+  if(!S.done&&answered()>0&&S.ids.length)pend=f,render(true);else newRound(f);
+});
+$("#card").addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o&&!o.disabled){const v=o.dataset.c;answer(v==="t"?true:v==="f"?false:+v);return}
+  if(e.target.closest("#next")){next();return}
+  const act=e.target.closest("[data-act]")?.dataset.act;
+  if(act==="show"){S.shown=S.ids[S.i];save();render(false);return}
+  if(act==="retry")newRound(S.f,S.ids.filter(id=>!isRight(id)));
+  if(act==="new")newRound(S.f);
+  if(act==="all")newRound({...S.f,ch:"all",t:"all"});
+  if(act==="go")newRound(pend);
+  if(act==="stay"){pend=null;render(true)}
+});
+$("#card").addEventListener("input",e=>{
+  if(!e.target.matches(".ta"))return;
+  S.txt=S.txt||{};S.txt[S.ids[S.i]]=e.target.value;save();
+});
+addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("textarea"))return;
+  if(e.altKey||e.ctrlKey||e.metaKey||!S||pend||S.done||!S.ids.length)return;
+  const q=byId[S.ids[S.i]],k=e.key.toLowerCase(),done=S.ans[q.id]!==undefined;
+  if(!done){
+    if(q.t==="m"){let p="1234".indexOf(k);if(p<0)p="abcd".indexOf(k);if(k.length===1&&p>=0&&p<S.ord[q.id].length){e.preventDefault();answer(S.ord[q.id][p])}}
+    else if(q.t==="t"){if(k==="1"||k==="t"){e.preventDefault();answer(true)}if(k==="2"||k==="f"){e.preventDefault();answer(false)}}
+  }else if((k==="enter"||k===" ")&&!e.target.closest("button")){e.preventDefault();next()}
+});
+
+$("#total").textContent=Q.length;
+$("#bank-list").innerHTML=Q.map(q=>`<li><span class="tag">${CH[q.ch]}</span><p dir="ltr">${fx(q.q)}</p><p class="ba" dir="ltr">${fx(ansText(q,q.a))}</p></li>`).join("");
+addEventListener("claude:export",e=>e.detail.setRows("#bank-list",Q.map(q=>({"الشابتر":CH[q.ch],"النوع":TYPE[q.t],"السؤال":q.q,"الخيارات":q.t==="m"?q.o.join(" | "):q.t==="t"?"True | False":"","الإجابة":ansText(q,q.a),"الشرح":q.x,"من السلايد":q.s}))));
+
+const valid=d=>!!(d&&d.f&&Array.isArray(d.ids)&&d.ids.length&&d.ids.every(id=>byId[id])&&d.ans&&typeof d.ans==="object"&&d.ord&&d.ids.every(id=>byId[id].t!=="m"||Array.isArray(d.ord[id]))&&Number.isInteger(d.i)&&d.i>=0&&d.i<d.ids.length);
+function start(hot){
+  const d=valid(hot)?hot:store.get(K.state,null);
+  if(valid(d)){S=d;resumed=!S.done&&(S.i>0||answered()>0);render(false)}
+  else newRound(store.get(K.f,{ch:"all",t:"all",n:"20"}));
+  window.claude?.hot?.snapshot?.(()=>S);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
