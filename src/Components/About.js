@@ -293,6 +293,7 @@ const StyledAbout = styled.section`
   }
 
   .editor {
+    container-type: inline-size;
     position: relative;
     border-radius: 16px;
     overflow: hidden;
@@ -345,8 +346,13 @@ const StyledAbout = styled.section`
     padding: 1.4rem 0 1.6rem;
     font-family: var(--font-mono);
     font-size: 0.86rem;
+    /* The longest line is 43 characters: scale it to the card so it never scrolls */
+    font-size: clamp(0.6rem, calc((100cqw - 4rem) / 26), 0.86rem);
     line-height: 1.95;
     overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
   }
 
   .ln {
@@ -443,6 +449,10 @@ const StyledAbout = styled.section`
     }
   }
 
+  @media (max-width: 1180px) {
+    .kicker { font-size: 0.72rem; letter-spacing: 0.1em; }
+  }
+
   @media (max-width: 960px) {
     padding-top: 7.5rem;
 
@@ -463,7 +473,10 @@ const StyledAbout = styled.section`
 
   @media (max-width: 480px) {
     .kicker { font-size: 0.68rem; letter-spacing: 0.08em; }
-    .code { font-size: 0.74rem; }
+    .code {
+      font-size: 0.74rem;
+      font-size: clamp(0.6rem, calc((100cqw - 2.4rem) / 26), 0.74rem);
+    }
     .ln { padding-right: 0.5rem; }
     .ln .num { width: 1.9rem; padding-right: 0.6rem; }
     .stat + .stat { padding-left: 1rem; }
