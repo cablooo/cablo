@@ -8,8 +8,8 @@ const GlobalStyle = createGlobalStyle`
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --text: #ededef;
-  --text-muted: #8b8b94;
-  --text-dim: #5c5c66;
+  --text-muted: #a1a1aa;
+  --text-dim: #8a8a95;
   --accent: #8ea8ff;
   --accent-soft: rgba(142, 168, 255, 0.12);
 

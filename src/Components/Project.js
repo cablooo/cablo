@@ -7,7 +7,9 @@ import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 const ease = [0.22, 1, 0.36, 1];
 
 const Project = ({ index, name, description, url, repo, stack = [], cover }) => {
-  const host = url.replace(/(^\w+:|^)\/\//, '').replace(/\/$/, '');
+  // Projects without a live demo link to their code instead
+  const link = url || repo;
+  const host = link.replace(/(^\w+:|^)\/\//, '').replace(/\/$/, '');
 
   return (
     <StyledProject
@@ -17,7 +19,7 @@ const Project = ({ index, name, description, url, repo, stack = [], cover }) => 
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.9, ease }}
     >
-      <a className="media" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name}`}>
+      <a className="media" href={link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name}`}>
         <div className="browser">
           <span /><span /><span />
           <div className="address">{host}</div>
@@ -41,13 +43,13 @@ const Project = ({ index, name, description, url, repo, stack = [], cover }) => 
             </ul>
           ) : <span />}
           <div className="links">
-            {repo && (
+            {url && repo && (
               <a className="source" href={repo} target="_blank" rel="noopener noreferrer">
                 Source
               </a>
             )}
-            <a className="visit" href={url} target="_blank" rel="noopener noreferrer">
-              Live demo <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+            <a className="visit" href={link} target="_blank" rel="noopener noreferrer">
+              {url ? 'Live demo' : 'View code'} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
             </a>
           </div>
         </div>

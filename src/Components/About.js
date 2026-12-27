@@ -4,6 +4,7 @@ import { faLinkedin, faGithub, faXTwitter } from '@fortawesome/free-brands-svg-i
 import { faArrowRight, faArrowDown } from '@fortawesome/free-solid-svg-icons';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
+import { liveCount } from '../data';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -35,7 +36,7 @@ export const socials = [
 
 const stats = [
   { value: '6+', label: 'Years coding' },
-  { value: '20', label: 'Live projects' },
+  { value: String(liveCount), label: 'Live projects' },
   { value: '2024', label: 'Freelancing since' },
 ];
 
@@ -127,7 +128,7 @@ const About = () => {
             >
               {profile.map((tokens, i) => (
                 <motion.div key={i} className="ln" variants={codeLine}>
-                  <span className="num">{i + 1}</span>
+                  <span className="num" aria-hidden="true">{i + 1}</span>
                   <code>
                     {tokens.map(([type, text], j) => (
                       <span key={j} className={`t-${type}`}>{text}</span>
@@ -145,17 +146,19 @@ const About = () => {
       </motion.div>
 
       <motion.div
-        className="wrap stats"
+        className="wrap"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease, delay: 0.8 }}
       >
-        {stats.map((s) => (
-          <div key={s.label} className="stat">
-            <span className="value">{s.value}</span>
-            <span className="label">{s.label}</span>
-          </div>
-        ))}
+        <div className="stats">
+          {stats.map((s) => (
+            <div key={s.label} className="stat">
+              <span className="value">{s.value}</span>
+              <span className="label">{s.label}</span>
+            </div>
+          ))}
+        </div>
       </motion.div>
     </StyledAbout>
   );
@@ -171,7 +174,7 @@ const StyledAbout = styled.section`
 
   .grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: 4rem;
     align-items: center;
   }
@@ -356,7 +359,6 @@ const StyledAbout = styled.section`
       padding-right: 1rem;
       text-align: right;
       color: var(--text-dim);
-      opacity: 0.6;
       user-select: none;
     }
 
@@ -387,7 +389,7 @@ const StyledAbout = styled.section`
 
   .tag {
     position: absolute;
-    left: -1.5rem;
+    right: 1.5rem;
     bottom: -1.5rem;
     display: flex;
     flex-direction: column;
@@ -445,7 +447,7 @@ const StyledAbout = styled.section`
     padding-top: 7.5rem;
 
     .grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 4rem;
     }
 
@@ -454,7 +456,7 @@ const StyledAbout = styled.section`
       max-width: 520px;
     }
 
-    .tag { left: auto; right: 1rem; }
+    .tag { right: 1rem; }
 
     .stats { margin-top: 4.5rem; }
   }
@@ -462,10 +464,16 @@ const StyledAbout = styled.section`
   @media (max-width: 480px) {
     .kicker { font-size: 0.68rem; letter-spacing: 0.08em; }
     .code { font-size: 0.74rem; }
-    .ln .num { width: 2.1rem; padding-right: 0.7rem; }
+    .ln { padding-right: 0.5rem; }
+    .ln .num { width: 1.9rem; padding-right: 0.6rem; }
     .stat + .stat { padding-left: 1rem; }
     .stat .value { font-size: 2.1rem; }
     .stat .label { font-size: 0.65rem; }
+  }
+
+  @media (max-width: 380px) {
+    .actions { gap: 0.6rem; }
+    .btn { padding: 0.8rem 1.05rem; }
   }
 `;
 

@@ -3,6 +3,7 @@ import wasl from './imgs/projects/wasl.webp'
 import murabba from './imgs/projects/murabba.webp'
 import ledgerly from './imgs/projects/ledgerly.webp'
 import afiya from './imgs/projects/afiya.webp'
+import brewBean from './imgs/projects/brew-bean.webp'
 import tack from './imgs/projects/tack.webp'
 import kilnStore from './imgs/projects/kiln-store.webp'
 import tally from './imgs/projects/tally.webp'
@@ -36,7 +37,7 @@ function projectsData() {
         },
         {
             name: 'Murabba',
-            description: 'Data analysis of Saudi property prices by city, district and type: cleaning a messy dataset, price trends and a pricing model, published as an interactive report with a price estimator.',
+            description: 'Saudi property prices by city, district and type, on a synthetic dataset: cleaning messy records, price trends and a pricing model, published as an interactive report with a price estimator.',
             url: live('saudi-realestate-analysis'),
             repo: code('saudi-realestate-analysis'),
             stack: ['Python', 'Pandas', 'scikit-learn', 'React'],
@@ -59,6 +60,15 @@ function projectsData() {
             repo: code('clinic-booking'),
             stack: ['React', 'Express', 'SQLite', 'Auth'],
             cover: afiya,
+            featured: true,
+        },
+        {
+            // No live demo yet: it needs its own Supabase project, so the card links to the code
+            name: 'Brew & Bean',
+            description: 'Coffee shop website with an admin panel: an Arabic/English menu that updates live, offers, opening hours, printable table QR codes, and owner and staff roles enforced in the database.',
+            repo: code('coffee-shop-template'),
+            stack: ['Next.js', 'TypeScript', 'Supabase', 'Playwright'],
+            cover: brewBean,
             featured: true,
         },
 
@@ -89,7 +99,7 @@ function projectsData() {
         },
         {
             name: 'Kingdom Realty',
-            description: 'Bilingual real estate platform with listings across 25+ Saudi cities and search filters.',
+            description: 'Arabic/English property listings demo: search, filter by city and type, sort, and browse on a map.',
             url: live('real-estate'),
             cover: realEstate,
         },
@@ -107,12 +117,15 @@ export const otherProjects = [
     { name: 'Hisab', note: 'expense analyzer', url: live('expense-analyzer') },
     { name: 'Kiln Inbox', note: 'AI email triage', url: live('email-automation') },
     { name: 'OMDB Search', note: 'movie search', url: live('omdb') },
-    { name: 'Waves', note: 'music player', url: live('music-app') },
     { name: 'Moka Coffee', note: 'landing page', url: live('moka-coffee') },
     { name: 'Zafaran', note: 'restaurant site', url: live('zafaran-restaurant') },
     { name: 'Iron Peak', note: 'gym site', url: live('iron-peak') },
     { name: 'Medical Center', note: 'healthcare site', url: live('medical-center') },
     { name: 'Kitty Kingdom', note: 'pet store', url: live('kitty-kingdom') },
 ]
+
+// Projects a visitor can open right now (used for the count in the hero)
+export const liveCount =
+    projectsData().filter((p) => p.url).length + otherProjects.length
 
 export default projectsData
