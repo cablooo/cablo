@@ -46,7 +46,7 @@ const profile = [
   [['k', '  "name"'], ['p', ': '], ['s', '"Yousef Bafayad"'], ['p', ',']],
   [['k', '  "roles"'], ['p', ': ['], ['s', '"Full-Stack"'], ['p', ', '], ['s', '"Data"'], ['p', ', '], ['s', '"AI"'], ['p', '],']],
   [['k', '  "studying"'], ['p', ': '], ['s', '"MIS @ University of Jeddah"'], ['p', ',']],
-  [['k', '  "freelance"'], ['p', ': '], ['s', '"Mostaql · 2024 → now"'], ['p', ',']],
+  [['k', '  "freelance"'], ['p', ': '], ['s', '"2024 → now"'], ['p', ',']],
   [['k', '  "location"'], ['p', ': '], ['s', '"Jeddah, KSA"'], ['p', ',']],
   [['k', '  "available"'], ['p', ': '], ['b', 'true']],
   [['p', '}'], ['cursor', '']],
@@ -72,10 +72,9 @@ const About = () => {
 
           <motion.p className="lead" variants={item}>
             I'm 19, from Jeddah, Saudi Arabia. I study MIS (Management Information Systems)
-            at the <strong>University of Jeddah</strong> and work as a freelance developer on
-            Mostaql. I started coding at 13 — about <strong>6 years</strong> ago — and grew
-            from front-end into a <strong>full-stack developer</strong> who builds the whole
-            product: interfaces, APIs and databases. I also <strong>analyze data</strong> with
+            at the <strong>University of Jeddah</strong> and work as a freelance developer.
+            I started coding at 13 — about <strong>6 years</strong> ago — and grew from
+            front-end into a <strong>full-stack developer</strong> who builds the whole product: interfaces, APIs and databases. I also <strong>analyze data</strong> with
             Python, SQL and spreadsheets, and I use <strong>AI</strong> every day to build
             faster and smarter.
           </motion.p>

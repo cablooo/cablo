@@ -8,7 +8,7 @@ const journey = [
     entries: [
       {
         title: 'Freelance Full-Stack Developer',
-        place: 'Mostaql · Remote',
+        place: 'Self-employed · Remote',
         date: '2024 — Present',
         points: [
           'Gathered and analyzed client requirements and translated them into tailored technical solutions',
