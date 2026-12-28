@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.js": "/cablo/static/js/main.232ff4cc.js",
+    "main.js": "/cablo/static/js/main.338a6c30.js",
     "static/js/453.8463039d.chunk.js": "/cablo/static/js/453.8463039d.chunk.js",
     "static/media/real-estate.jpg": "/cablo/static/media/real-estate.0c90bbdb7143432ade36.jpg",
     "static/media/wasl.webp": "/cablo/static/media/wasl.3725449538b506118f29.webp",
@@ -15,10 +15,10 @@
     "static/media/tally.webp": "/cablo/static/media/tally.0fadaf08531755512818.webp",
     "static/media/activity-tracker.webp": "/cablo/static/media/activity-tracker.c5d9cb59b84e51dc5165.webp",
     "index.html": "/cablo/index.html",
-    "main.232ff4cc.js.map": "/cablo/static/js/main.232ff4cc.js.map",
+    "main.338a6c30.js.map": "/cablo/static/js/main.338a6c30.js.map",
     "453.8463039d.chunk.js.map": "/cablo/static/js/453.8463039d.chunk.js.map"
   },
   "entrypoints": [
-    "static/js/main.232ff4cc.js"
+    "static/js/main.338a6c30.js"
   ]
 }
