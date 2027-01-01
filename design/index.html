@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio redesign preview</title>
+<meta name="claude:search" content="Working design preview of a web studio portfolio for small businesses in Jeddah, in English and Arabic. The visitor types a shop name and it appears on a real-looking shop sign and on a small working website in a phone. Includes a drag-to-change-language clinic demo, demo sites shown under signboards, and contact by WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@600;700&family=Lemonada:wght@600&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181d;--soft:#555b66;--line:#dfe2e6;
+--clinic:#8cb4d6;--cafe:#abb587;--food:#d16549;--shop:#f5bc43;
+--clinic-d:#17305c;--cafe-d:#24452f;--food-d:#5d1526;--shop-d:#5a1f45;
+--a:var(--cafe);--d:var(--cafe-d);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font:400 17px/1.65 Alexandria,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;color-scheme:light}
+a{color:inherit}img{display:block;width:100%}button,input{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{max-width:1312px;margin:0 auto;padding-inline:40px}
+h1,h2,h3{line-height:1.1;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(38px,5vw,70px);line-height:1.04}h2{font-size:clamp(32px,4vw,56px)}
+[dir=ltr] h1,[dir=ltr] h2{letter-spacing:-.035em}[dir=rtl] h1{line-height:1.28;font-size:clamp(34px,4.5vw,62px)}[dir=rtl] h2{line-height:1.35}
+nav{display:flex;align-items:center;gap:32px;height:84px;font-size:15px}
+nav b{font-weight:600;font-size:18px;margin-inline-end:auto}nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.lg{border:1.5px solid var(--ink);background:none;border-radius:6px;padding:8px 16px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;border:0;border-radius:8px;padding:16px 24px;line-height:1.3;transition:background .25s var(--ease)}
+.btn:hover{background:var(--d)}.btn svg{width:20px;height:20px;flex:none}
+/* hero */
+.hero{min-height:min(100svh,1000px);display:flex;flex-direction:column}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:end;padding-block:12px 36px;width:100%}
+.ask label{display:block;font-weight:500;margin-bottom:10px}
+.ask input{width:100%;height:64px;border:3px solid var(--d);border-radius:6px;background:#fffdf6;padding:0 20px;font-size:22px;font-weight:500;transition:border-color .5s}
+.ask input::placeholder{color:#757a84;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{border:0;border-radius:6px;padding:10px 16px;min-height:44px;font-size:15px;background:#eff0f2;transition:background .3s}
+.chips button[aria-pressed=true]{background:var(--a);font-weight:500}
+.street{--c:46%;--h:clamp(430px,61svh,min(640px,45vw));--i:calc(var(--h)*16/9);position:relative;height:var(--h);margin-top:auto;direction:ltr;touch-action:pan-y;user-select:none}
+.view{position:absolute;inset:0;overflow:hidden}
+.track{position:absolute;inset-block:0;left:var(--c);display:flex;transform:translateX(calc(var(--i)*(-.5 - var(--n))));transition:transform 1.1s var(--ease)}
+.b{position:relative;width:var(--i);height:var(--h);flex:none;border:0;padding:0;background:center/100% 100%;clip-path:inset(var(--t) 0 0 0)}
+.sign{position:absolute;display:flex;align-items:center;justify-content:center;gap:.7em;white-space:nowrap;line-height:1;overflow:hidden;color:var(--sd);text-shadow:0 1px 0 #ffffffb0,0 3px 3px #0000003d}
+.sign span{display:block;padding-block:.25em}
+.f-clinic{font-family:Tajawal,Alexandria;font-weight:800}.f-cafe{font-family:Lemonada,Alexandria;font-weight:600}.f-food{font-family:'Aref Ruqaa',Alexandria;font-weight:700}.f-shop{font-family:'El Messiri',Alexandria;font-weight:700}
+/* phone */
+.phone{position:absolute;z-index:2;bottom:14px;left:calc(var(--c) + var(--i)*.284);height:calc(var(--h)*1.03);aspect-ratio:9/18.6;container-type:size;border-radius:calc(var(--h)*.065);background:#0d0f13;padding:calc(var(--h)*.0125);box-shadow:0 30px 40px -12px #0007,0 4px 10px #0004}
+.scr{height:100%;border-radius:calc(var(--h)*.053);overflow:hidden;background:#fffdf8;display:flex;flex-direction:column;font-size:5.6cqw;line-height:1.35;color:var(--d);user-select:none}
+.scr header{display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:5.5cqw 5cqw 3.5cqw}
+.scr header strong{font-size:7.4cqw;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr header button{font:500 4.6cqw Alexandria;border:1px solid currentColor;border-radius:1.6cqw;background:none;padding:1.4cqw 2.6cqw;flex:none}
+.pic{height:27%;flex:none;background-size:238% auto;background-position:38% 72%}
+.scr h3{font:600 7.2cqw/1.25 Alexandria;padding:4cqw 5cqw 1cqw;letter-spacing:0}
+.rows{flex:1;padding:0 5cqw;display:flex;flex-direction:column;padding-top:2cqw}
+.rows button{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-bottom:1px solid #0000001c;background:none;padding:4.6cqw 0;text-align:start}
+.rows small{font-size:5cqw;opacity:.8}.rows i{font:500 5cqw/8cqw Alexandria;min-width:8cqw;text-align:center;border-radius:1.6cqw;background:var(--a);color:var(--ink);margin-inline-start:3cqw;flex:none}.rows button span{flex:1}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;align-content:start;padding-top:4cqw}
+.slots button{justify-content:center;border:1.5px solid #00000026;border-radius:2cqw;padding:5cqw 0}
+.slots button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--ink);font-weight:600}
+.go{margin:3cqw 5cqw 6cqw;border:0;border-radius:2.4cqw;background:var(--d);color:#fff;font-weight:500;padding:4cqw;min-height:15cqw}
+.done{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:3cqw;padding:5cqw}
+.done svg{width:17cqw;height:17cqw}
+.send{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap;justify-content:space-between;padding-block:28px}
+.send p{max-width:38em}
+/* language slider */
+.flip{background:var(--clinic);padding-block:112px;margin-top:24px}
+.hd{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 64px;align-items:end;margin-bottom:48px}
+.cmp{position:relative;direction:ltr;border-radius:12px;overflow:hidden;aspect-ratio:1.6;box-shadow:0 24px 50px -24px #17305c99;--x:50%}
+.cmp img{position:absolute;inset:0;height:100%;object-fit:cover;pointer-events:none}
+.cmp img+img{clip-path:inset(0 0 0 var(--x))}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp u{position:absolute;inset-block:0;left:var(--x);width:4px;margin-left:-2px;background:var(--clinic-d);pointer-events:none}
+.cmp u::after{content:"";position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--clinic-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat}
+.cmp:focus-within{outline:3px solid var(--ink);outline-offset:4px}
+.ln{display:inline-block;margin-top:24px;font-weight:500;text-underline-offset:6px}
+/* demos */
+.demos{padding-block:128px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:88px 40px}
+.demo{display:block;text-decoration:none}
+.demo:nth-child(1){grid-column:span 7}.demo:nth-child(2){grid-column:span 5;margin-top:120px}.demo:nth-child(3){grid-column:span 5}.demo:nth-child(4){grid-column:span 7;margin-top:-56px}.demo:nth-child(5){grid-column:3/span 8}
+.board{display:flex;align-items:center;justify-content:center;gap:.8em;width:72%;height:84px;margin:0 auto -14px;position:relative;z-index:1;background:#fffdf6;border:5px solid var(--sd);border-radius:5px;box-shadow:0 10px 14px -6px #0005,inset 0 0 0 1px #0002;color:var(--sd);font-size:32px;line-height:1;white-space:nowrap}
+.board span{padding-block:.2em}
+.shot{border-radius:10px;overflow:hidden;background:var(--sa)}
+.shot img{aspect-ratio:1.6;object-fit:cover;object-position:top;transition:transform .7s var(--ease)}.demo:hover img{transform:scale(1.025)}
+.demo p{margin-top:18px;max-width:34em;color:var(--soft)}.demo p b{display:block;color:var(--ink);font-weight:600;font-size:21px}
+.demo em{font-style:normal;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:6px;display:inline-block;margin-top:8px}
+/* steps */
+.how{background:var(--shop);padding-block:112px}
+ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:64px}
+ol li{border-top:4px solid var(--shop-d);padding-top:20px}ol b{display:block;font-size:22px;font-weight:600;line-height:1.3;margin-bottom:8px}
+ol span{display:block;font-size:52px;font-weight:600;line-height:1;color:var(--shop-d);margin-bottom:24px}
+.tools{padding-block:120px}.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+.tl img{border-radius:8px;aspect-ratio:1.6;object-fit:cover;object-position:top;border:1px solid var(--line);margin-bottom:20px}.tl h3{font-size:24px;margin-bottom:8px}.tl p{color:var(--soft)}
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;padding-bottom:128px}.about p{font-size:18px;margin-bottom:18px}.about div a{margin-inline-end:24px;font-weight:500;text-underline-offset:6px}
+/* closing */
+.end{background:var(--a);transition:background .6s;padding-block:112px 40px;text-align:center}
+.big{width:min(100%,920px);height:clamp(110px,17vw,210px);margin:0 auto 56px;border:clamp(7px,1vw,12px) solid var(--d);border-radius:8px;background:#fffdf6;box-shadow:0 26px 30px -14px #0006,inset 0 0 0 2px #0002;position:relative;transition:border-color .6s}
+.big .sign{inset:0;--sd:var(--d)}
+.end h2{margin-bottom:12px}.end p{margin-bottom:32px;font-size:19px}.end .ln{margin:24px auto 0;display:block;width:fit-content}
+.end small{display:block;margin-top:88px;font-size:14px}
+@media(max-width:1000px){.top{grid-template-columns:1fr;gap:28px}.hero{min-height:0}.street{--h:430px;--c:37%}ol{grid-template-columns:1fr 1fr}.hd,.about{grid-template-columns:1fr}}
+@media(max-width:700px){body{font-size:16px}.w{padding-inline:20px}nav{height:68px;gap:12px}nav a{display:none}
+.ask input{height:58px;font-size:19px}.chips{flex-wrap:nowrap}.chips button{flex:1 1 auto;padding:10px 6px;font-size:14px;white-space:nowrap}
+.street{--h:300px;--c:calc(50% + 4px);height:632px}.view{bottom:auto;height:var(--h)}
+.phone{left:50%;margin-left:-131px;height:502px;aspect-ratio:auto;width:262px;bottom:0;border-radius:36px;padding:7px}.scr{border-radius:29px}
+.street::after{content:"";position:absolute;z-index:-1;inset:var(--h) 0 0;background:var(--a);transition:background .6s}
+.send .btn{width:100%;justify-content:center}
+.flip,.demos,.how,.tools{padding-block:72px}.flip{margin-top:8px}.hd{margin-bottom:32px}.cmp{aspect-ratio:1;border-radius:10px}.cmp img{object-position:50% 20%}
+.grid{display:flex;flex-direction:column;gap:56px}.demo:nth-child(n){margin-top:0}.board{height:66px;font-size:24px;border-width:4px}
+ol{grid-template-columns:1fr;gap:28px;margin-top:40px}ol span{font-size:40px;margin-bottom:12px}.tl{grid-template-columns:1fr}.about{gap:24px;padding-bottom:80px}.end{padding-block:72px 32px}.end .btn{width:100%;justify-content:center}.end small{margin-top:56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="w" style="width:100%"><nav aria-label="Main"><b data-t="name"></b><a href="#demos" data-t="n1"></a><a href="#how" data-t="n2"></a><a href="#about" data-t="n3"></a><button class="lg" id="lang" type="button" data-t="lang"></button></nav>
+<div class="top"><h1 data-t="h1"></h1>
+<div class="ask"><label for="nm" data-t="ask"></label><input id="nm" type="text" maxlength="24" autocomplete="off" spellcheck="false"><div class="chips" id="chips" role="group"></div></div></div></div>
+<div class="street" id="street"><div class="view"><div class="track" id="track"></div></div>
+<div class="phone" id="phone" role="group"><div class="scr" id="scr"></div></div></div>
+</header>
+<main>
+<div class="w send"><p data-t="send"></p><a class="btn" data-wa target="_blank" rel="noopener"></a></div>
+<section class="flip"><div class="w"><div class="hd"><h2 data-t="f1"></h2><p data-t="f2"></p></div>
+<div class="cmp" id="cmp"><img src="img/afiya-en.jpg" alt="Afiya Clinics booking site in English"><img src="img/afiya-ar.jpg" alt="Afiya Clinics booking site in Arabic"><u></u><input type="range" min="0" max="100" value="50" id="rng"></div>
+<a class="ln" href="https://cablooo.github.io/clinic-booking/" target="_blank" rel="noopener" data-t="f3"></a></div></section>
+<section class="w demos" id="demos"><div class="hd"><h2 data-t="d1"></h2><p data-t="d2"></p></div><div class="grid" id="grid"></div></section>
+<section class="how" id="how"><div class="w"><h2 data-t="s1"></h2><ol id="steps"></ol></div></section>
+<section class="w tools"><h2 data-t="t1"></h2><div class="tl" id="tools"></div></section>
+<section class="w about" id="about"><h2 data-t="a1"></h2><div><p data-t="a2"></p><p data-t="a3"></p><a href="https://cablooo.github.io/cablo/CV_Yousef_Bafayad.pdf" target="_blank" rel="noopener" data-t="cv"></a><a href="https://github.com/cablooo" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/yousef-bafayad-9417991b3/" target="_blank" rel="noopener">LinkedIn</a></div></section>
+</main>
+<footer class="end" id="contact"><div class="w"><div class="big"><div class="sign" id="bigsign"></div></div><h2 data-t="e1"></h2><p data-t="e2"></p><a class="btn" data-wa target="_blank" rel="noopener"></a><a class="ln" href="mailto:yousefMBafa@outlook.com">yousefMBafa@outlook.com</a><small>© 2027 <span data-t="name"></span></small></div></footer>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// sign box in each picture, as % of the picture: left, top, width, height. t = how far down the roof line sits
+const SHOPS={
+clinic:{box:[23.2,14,54.4,14.5],t:'0%',en:'Noor Dental',ar:'عيادة نور'},
+cafe:{box:[24.6,27.4,50.7,8.8],t:'7%',en:'Dallah Coffee',ar:'قهوة دلّة'},
+food:{box:[26,12.2,48.2,13.8],t:'3%',en:'Al Tannour',ar:'مطعم التنور'},
+shop:{box:[23.6,10.2,53,12.8],t:'0%',en:'Ward Gifts',ar:'هدايا ورد'}};
+const ORDER=['clinic','cafe','food','shop'],STREET=[...ORDER,...ORDER,...ORDER];
+const WA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>';
+const T={
+en:{name:'Yousef Bafayad',n1:'Demos',n2:'How it works',n3:'About',lang:'العربية',h1:'Your shop has a sign on the street. Put one online.',ask:'Type your shop’s name',ph:'For example, Dallah Coffee',
+send:'Like how it looks? Send us the name and we’ll reply with a first idea and a price. The shops and their websites here are examples.',wa:'Send it on WhatsApp',
+types:{clinic:'Clinic',cafe:'Café',food:'Restaurant',shop:'Shop'},msg:(n,t)=>n?`Hello, I have a ${t.toLowerCase()} called ${n} and I’d like a website.`:`Hello, I have a ${t.toLowerCase()} and I’d like a website.`,
+f1:'Drag the line. The whole site changes language.',f2:'Arabic isn’t a translation added at the end. Every page is laid out right to left, from the menu to the booking form.',f3:'Open this clinic demo',
+d1:'Demos you can open and try',d2:'We built these to show what each kind of business can have. They are demos, not client sites.',open:'Open the demo',code:'See the code',
+demos:[['Café','Change the menu yourself, post offers and print a QR code for each table.'],['Restaurant','Show the menu and let guests book a table.'],['Shop','A cart, promo codes and checkout, with a page to manage orders.'],['Gym','Services, trainers, photos and contact on one page.'],['Real estate','Search listings by city and type, or browse them on a map.']],
+s1:'From a message to an open door',steps:[['Send a message','Tell us what your business does and what you need.'],['Get an idea and a price','You see both before you decide anything.'],['Watch it being built','Try it on your phone from a private link and ask for changes.'],['Open','Your site goes live for customers in both languages.']],
+t1:'We also build tools for the back room',tools:[['Wasl','Answers customer questions from your own help pages, and passes them to a person when it isn’t sure.'],['Postwise','Turns a short description of your business into a week of social posts.'],['Ledgerly','Reads PDF invoices, checks the VAT and exports them to Excel.']],
+a1:'Two developers in Jeddah, Yousef and Tariq',a2:'Yousef Bafayad has been coding for six years and freelancing since 2024. He studies Management Information Systems at the University of Jeddah, so he looks at how your business runs, not only how the site looks.',a3:'He works with his partner, Tariq Al Zahrani. You talk to the two of them directly, from the first message to the launch.',cv:'Yousef’s CV',
+e1:'Ready to hang it?',e2:'Write in Arabic or English.',
+ui:{cafe:['Good morning, what will it be?',[['Spanish latte',18],['Saudi coffee',14],['Date cake',22]],'Choose something','Send order','Order sent','We’ll have it ready in 10 minutes.'],shop:['Gifts for today',[['Rose bouquet',95],['Ceramic vase',60],['Gift box',45]],'Choose something','Send order','Order sent','We’ll call you about delivery.'],clinic:['Choose a time for your visit',['4:30 PM','5:15 PM','6:00 PM','7:30 PM'],'Choose a time','Book','You’re booked','See you today at'],food:['Book your table tonight',['7:00 PM','8:00 PM','9:00 PM','10:00 PM'],'Choose a time','Book','Table booked','See you tonight at']},cur:'SAR',again:'Start again'},
+ar:{name:'يوسف بافياض',n1:'النماذج',n2:'طريقة العمل',n3:'من نحن',lang:'English',h1:'لمحلك لوحة في الشارع. علّق لوحته على الإنترنت.',ask:'اكتب اسم محلك',ph:'مثال: قهوة دلّة',
+send:'أعجبك الشكل؟ أرسل لنا الاسم ونرد عليك بفكرة أولية وسعر. المحلات ومواقعها هنا أمثلة.',wa:'أرسله على واتساب',
+types:{clinic:'عيادة',cafe:'مقهى',food:'مطعم',shop:'متجر'},msg:(n,t)=>n?`السلام عليكم، عندي ${t} باسم ${n} وأرغب في موقع إلكتروني.`:`السلام عليكم، عندي ${t} وأرغب في موقع إلكتروني.`,
+f1:'اسحب الخط، وتتغير لغة الموقع كله.',f2:'العربية ليست ترجمة تضاف في النهاية. كل صفحة مصممة من اليمين إلى اليسار، من القائمة إلى نموذج الحجز.',f3:'افتح نموذج العيادة',
+d1:'نماذج تفتحها وتجربها',d2:'بنيناها لنوضح ما يمكن أن يحصل عليه كل نشاط. هي نماذج وليست مواقع لعملاء.',open:'افتح النموذج',code:'شاهد الكود',
+demos:[['مقهى','عدّل القائمة بنفسك، وانشر العروض، واطبع رمز QR لكل طاولة.'],['مطعم','اعرض قائمة الطعام ودع ضيوفك يحجزون طاولة.'],['متجر','سلة وأكواد خصم وإتمام طلب، مع صفحة لإدارة الطلبات.'],['نادٍ رياضي','الخدمات والمدربون والصور والتواصل في صفحة واحدة.'],['عقارات','ابحث في العقارات حسب المدينة والنوع، أو تصفحها على الخريطة.']],
+s1:'من رسالة إلى باب مفتوح',steps:[['أرسل رسالة','أخبرنا عن نشاطك وما تحتاجه.'],['استلم فكرة وسعرًا','ترى الاثنين قبل أن تقرر أي شيء.'],['تابع البناء','جرّبه من جوالك عبر رابط خاص واطلب التعديلات.'],['افتتح','يفتح موقعك لعملائك باللغتين.']],
+t1:'ونبني أدوات للعمل خلف الكواليس',tools:[['وصل','يجيب عن أسئلة العملاء من صفحات المساعدة لديك، ويحولها إلى موظف عندما لا يكون متأكدًا.'],['Postwise','يحوّل وصفًا قصيرًا لنشاطك إلى منشورات أسبوع كامل.'],['Ledgerly','يقرأ فواتير PDF ويتحقق من الضريبة ويصدّرها إلى Excel.']],
+a1:'مطوران من جدة، يوسف وطارق',a2:'يوسف بافياض يبرمج منذ ست سنوات ويعمل مستقلًا منذ 2024. يدرس نظم المعلومات الإدارية في جامعة جدة، لذلك يهتم بسير عملك وليس بشكل الموقع فقط.',a3:'يعمل مع زميله طارق الزهراني، وتتحدث معهما مباشرة من أول رسالة حتى الإطلاق.',cv:'سيرة يوسف الذاتية',
+e1:'جاهز لتعليقها؟',e2:'اكتب بالعربية أو الإنجليزية.',
+ui:{cafe:['صباح الخير، ماذا تطلب؟',[['سبانش لاتيه',18],['قهوة سعودية',14],['كيكة التمر',22]],'اختر شيئًا','أرسل الطلب','تم إرسال الطلب','سيكون جاهزًا خلال 10 دقائق.'],shop:['هدايا اليوم',[['باقة ورد',95],['مزهرية سيراميك',60],['صندوق هدايا',45]],'اختر شيئًا','أرسل الطلب','تم إرسال الطلب','سنتصل بك لترتيب التوصيل.'],clinic:['اختر وقت زيارتك',['4:30 م','5:15 م','6:00 م','7:30 م'],'اختر وقتًا','احجز','تم الحجز','نراك اليوم الساعة'],food:['احجز طاولتك الليلة',['7:00 م','8:00 م','9:00 م','10:00 م'],'اختر وقتًا','احجز','تم حجز الطاولة','نراك الليلة الساعة']},cur:'ر.س',again:'ابدأ من جديد'}};
+const DEMOS=[['cafe','Brew & Bean','','bean','https://github.com/cablooo/coffee-shop-template'],['food','Zafaran','زعفران','zafaran','https://cablooo.github.io/zafaran-restaurant/'],['shop','Kiln','','kiln','https://cablooo.github.io/mini-store/'],['clinic','Iron Peak','','iron','https://cablooo.github.io/iron-peak/'],['clinic','Kingdom Realty','عقارات المملكة','realty','https://cablooo.github.io/real-estate/']];
+let L='en',PL='en',k='cafe',n=5,cart={},slot='',done=false;
+const root=document.documentElement,inp=$('nm'),isAr=s=>/[\u0600-\u06ff]/.test(s);
+function fit(el){const s=[...el.children],W=el.clientWidth*.9,H=el.clientHeight;if(!W)return;el.style.fontSize=H*.6+'px';const w=s.reduce((a,c)=>a+c.scrollWidth,0)+(s.length-1)*H*.42;if(w>W)el.style.fontSize=H*.6*W/w+'px'}
+function put(el,key,own){const q=inp.value.trim(),x=SHOPS[key];el.className='sign f-'+key;el.style.setProperty('--sd',`var(--${key}-d)`);el.innerHTML=own&&q?`<span dir="auto">${esc(q)}</span>`:`<span lang="en">${x.en}</span><span lang="ar" dir="rtl">${x.ar}</span>`;fit(el)}
+function boards(){document.querySelectorAll('.board').forEach(b=>{b.style.fontSize='';const w=[...b.children].reduce((a,c)=>a+c.scrollWidth,0)*1.18,f=parseFloat(getComputedStyle(b).fontSize);if(w>b.clientWidth*.92)b.style.fontSize=f*b.clientWidth*.92/w+'px'})}
+function signs(){boards();[...$('track').children].forEach((b,i)=>put(b.firstChild,STREET[i],STREET[i]===k));put($('bigsign'),k,true)}
+function wa(){const t=T[L],h='https://wa.me/966569540953?text='+encodeURIComponent(t.msg(inp.value.trim(),t.types[k]));document.querySelectorAll('[data-wa]').forEach(a=>{a.href=h;a.innerHTML=WA+t.wa})}
+function phone(){const t=T[PL],u=t.ui[k],q=inp.value.trim()||SHOPS[k][PL],s=$('scr');s.dir=PL==='ar'?'rtl':'ltr';s.lang=PL;
+const order=k==='cafe'||k==='shop',cnt=Object.values(cart).reduce((a,b)=>a+b,0),sum=order?u[1].reduce((a,[,p],i)=>a+p*(cart[i]||0),0):0,ready=order?cnt:slot!=='';
+const head=`<header><strong class="f-${k}" dir="auto">${esc(q)}</strong><button type="button" data-l>${PL==='ar'?'EN':'ع'}</button></header><div class="pic" style="background-image:url(img/${k}.jpg)"></div>`;
+s.innerHTML=head+(done?`<div class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><h3 style="padding:0">${u[4]}</h3><p>${u[5]}${order?'':' '+u[1][slot]}</p></div><button type="button" class="go" data-again>${t.again}</button>`:
+`<h3>${u[0]}</h3><div class="rows ${order?'':'slots'}">${order?u[1].map(([a,p],i)=>`<button type="button" data-i="${i}"><span>${a}</span><small>${p} ${t.cur}</small><i>${cart[i]||'+'}</i></button>`).join(''):u[1].map((a,i)=>`<button type="button" data-s="${i}" aria-pressed="${slot===i}"><bdi>${a}</bdi></button>`).join('')}</div><button type="button" class="go" data-go ${ready?'':'style="opacity:.62"'}>${ready?u[3]+(order?` (${sum} ${t.cur})`:` ${u[1][slot]}`):u[2]}</button>`)}
+function colors(){root.style.setProperty('--a',`var(--${k})`);root.style.setProperty('--d',`var(--${k}-d)`)}
+function chips(){$('chips').innerHTML=ORDER.map(o=>`<button type="button" data-k="${o}" aria-pressed="${o===k}">${T[L].types[o]}</button>`).join('')}
+function go(i){n=i;k=STREET[i];cart={};slot='';done=false;$('track').style.setProperty('--n',n);colors();chips();signs();phone();wa()}
+function home(){if(n<4||n>7){const t=$('track');t.style.transition='none';n=4+n%4;t.style.setProperty('--n',n);t.offsetWidth;t.style.transition=''}}
+function near(o){const base=STREET.map((s,i)=>s===o?i:99).filter(i=>i<99);go(base.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a))}
+function text(){const t=T[L];root.lang=L;root.dir=L==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);inp.placeholder=t.ph;$('rng').setAttribute('aria-label',t.f1);$('phone').setAttribute('aria-label',t.types[k]);
+$('grid').innerHTML=DEMOS.map(([c,a,b,i,u],j)=>`<a class="demo" href="${u}" target="_blank" rel="noopener" style="--sa:var(--${c});--sd:var(--${c}-d)"><div class="board f-${c}"><span lang="en">${esc(a)}</span>${b?`<span lang="ar">${b}</span>`:''}</div><div class="shot"><img src="img/${i}.jpg" alt="" loading="lazy"></div><p><b>${t.demos[j][0]}</b>${t.demos[j][1]}</p><em>${u.includes('github.com')?t.code:t.open}</em></a>`).join('');
+$('steps').innerHTML=t.steps.map(([a,b],i)=>`<li><span>${(i+1).toLocaleString(L==='ar'?'ar-EG':'en')}</span><b>${a}</b>${b}</li>`).join('');
+$('tools').innerHTML=t.tools.map(([a,b],i)=>`<div><img src="img/${['wasl','post','ledg'][i]}.jpg" alt="" loading="lazy"><h3>${a}</h3><p>${b}</p></div>`).join('');chips();wa()}
+$('track').innerHTML=STREET.map((s,i)=>{const[x,y,w,h]=SHOPS[s].box;return`<button type="button" class="b" tabindex="-1" aria-hidden="true" data-n="${i}" style="--t:${SHOPS[s].t};background-image:url(img/${s}.jpg)"><div class="sign" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></div></button>`}).join('');
+$('track').addEventListener('click',e=>{const b=e.target.closest('.b');if(b&&!moved&&+b.dataset.n!==n){home2(+b.dataset.n)}});
+function home2(i){const d=i-n;home();go(n+d)}
+$('track').addEventListener('transitionend',home);
+let x0=null,moved=false;$('street').addEventListener('pointerdown',e=>{moved=false;x0=e.target.closest('.phone')?null:e.clientX});addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>45){moved=true;home();go(n+(d<0?1:-1));setTimeout(()=>moved=false,50)}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){home();near(b.dataset.k);document.querySelector(`[data-k="${k}"]`).focus()}});
+inp.addEventListener('input',()=>{signs();phone();wa()});
+$('scr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('l'in d)PL=PL==='ar'?'en':'ar';else if(d.i)cart[d.i]=(cart[d.i]||0)+1;else if(d.s)slot=+d.s;else if('go'in d){const order=k==='cafe'||k==='shop';if(order?Object.keys(cart).length:slot!=='')done=true}else{done=false;cart={};slot=''}phone()});
+$('lang').addEventListener('click',()=>{L=PL=L==='en'?'ar':'en';text();signs();phone()});
+const set=v=>$('cmp').style.setProperty('--x',v+'%');$('rng').addEventListener('input',e=>{touched=true;set(e.target.value)});let touched=false;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen=new IntersectionObserver(es=>{if(!es[0].isIntersecting||touched)return;seen.disconnect();if(still)return;const t0=performance.now();(function f(t){if(touched)return;const p=Math.min(1,(t-t0)/2200),v=50+Math.sin(p*Math.PI*2)*32*(1-p*.4);set(v);if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.5});seen.observe($('cmp'));
+addEventListener('resize',()=>signs());
+if(/^#ar/.test(location.hash))L=PL='ar';
+text();go(5);document.fonts.ready.then(signs);document.fonts.addEventListener?.('loadingdone',signs);
+if(!still){const t=$('track');t.style.transition='none';t.style.setProperty('--n',4);t.offsetWidth;t.style.transition='';requestAnimationFrame(()=>t.style.setProperty('--n',5))}
+}</script>
+</body>
+</html>
